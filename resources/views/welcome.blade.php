@@ -7,7 +7,7 @@
     <title>HEALO · {{ __('landing.meta_title') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white font-sans text-[#17345C] antialiased">
+<body class="healo-public bg-white font-sans text-[#17345C] antialiased">
     <div x-data="{ mobileOpen: false, languageOpen: false }" class="min-h-screen overflow-hidden">
         <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
             <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -84,9 +84,27 @@
                         </div>
                     </div>
 
-                    <div class="relative flex min-h-[390px] items-end justify-center self-end lg:min-h-[500px]">
-                        <div class="absolute bottom-8 left-1/2 h-72 w-[90%] -translate-x-1/2 rounded-[50%] bg-emerald-100/60 blur-2xl"></div>
-                        <img src="{{ asset('images/healo-hero-wellness.png') }}" alt="{{ __('landing.hero_image_alt') }}" class="relative z-10 max-h-[500px] w-full object-contain object-bottom drop-shadow-[0_24px_36px_rgba(15,118,83,0.12)]">
+                    <div class="hero-visual flex min-h-[390px] items-center justify-center self-end lg:min-h-[500px]" aria-label="{{ app()->getLocale() === 'id' ? 'Pratinjau jurnal kesehatan HEALO' : 'HEALO health journal preview' }}">
+                        <div class="hero-visual-card">
+                            <div class="flex items-start justify-between gap-4">
+                                <div><p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#a54e34]">HEALO / {{ app()->getLocale() === 'id' ? 'CATATAN' : 'JOURNAL' }}</p><p class="mt-3 font-serif text-2xl text-[#202d25]">{{ app()->getLocale() === 'id' ? 'Minggu yang lebih teratur' : 'A steadier week' }}</p></div>
+                                <span class="border border-[#dfe1d8] px-2 py-1 text-[10px] font-semibold text-[#68756a]">{{ app()->getLocale() === 'id' ? 'MINGGU INI' : 'THIS WEEK' }}</span>
+                            </div>
+                            <div class="visual-rule my-6"></div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div><p class="text-[10px] uppercase tracking-wide text-[#68756a]">{{ app()->getLocale() === 'id' ? 'Makan' : 'Meals' }}</p><p class="mt-1 text-xl font-semibold text-[#202d25]">12</p></div>
+                                <div><p class="text-[10px] uppercase tracking-wide text-[#68756a]">{{ app()->getLocale() === 'id' ? 'Catatan' : 'Notes' }}</p><p class="mt-1 text-xl font-semibold text-[#202d25]">5</p></div>
+                                <div><p class="text-[10px] uppercase tracking-wide text-[#68756a]">{{ app()->getLocale() === 'id' ? 'Cek rutin' : 'Check-ins' }}</p><p class="mt-1 text-xl font-semibold text-[#202d25]">4</p></div>
+                            </div>
+                            <div class="visual-rule my-6"></div>
+                            <div class="flex items-center justify-between"><p class="text-xs font-semibold text-[#202d25]">{{ app()->getLocale() === 'id' ? 'Rutinitas harian' : 'Daily rhythm' }}</p><p class="text-[10px] text-[#68756a]">{{ app()->getLocale() === 'id' ? 'S S R K J S M' : 'M T W T F S S' }}</p></div>
+                            <div class="mt-4 space-y-3">
+                                <div class="flex items-center gap-3"><span class="w-16 text-[10px] text-[#68756a]">{{ app()->getLocale() === 'id' ? 'Makan tercatat' : 'Meals logged' }}</span><div class="visual-bar flex-1"><span style="width:72%"></span></div></div>
+                                <div class="flex items-center gap-3"><span class="w-16 text-[10px] text-[#68756a]">{{ app()->getLocale() === 'id' ? 'Isi jurnal' : 'Journal notes' }}</span><div class="visual-bar flex-1"><span style="width:56%;background:#c47b55"></span></div></div>
+                                <div class="flex items-center gap-3"><span class="w-16 text-[10px] text-[#68756a]">{{ app()->getLocale() === 'id' ? 'Aktivitas' : 'Movement' }}</span><div class="visual-bar flex-1"><span style="width:83%;background:#8d9b67"></span></div></div>
+                            </div>
+                            <p class="mt-6 text-[11px] leading-5 text-[#68756a]">{{ app()->getLocale() === 'id' ? 'Catatan kecil membantu melihat pola. Ceritakan kesehatan dengan kata-katamu sendiri.' : 'Small observations make a useful record. Your health, in your own words.' }}</p>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -103,8 +121,6 @@
                         $features = [
                             ['user-round', 'profile', 'bg-emerald-50 text-emerald-600'], ['gauge', 'bmi', 'bg-sky-50 text-sky-600'],
                             ['notebook-pen', 'journal', 'bg-violet-50 text-violet-600'], ['utensils', 'nutrition', 'bg-amber-50 text-amber-600'],
-                            ['message-circle-heart', 'assistant', 'bg-violet-50 text-violet-600'], ['shield-check', 'symptom', 'bg-rose-50 text-rose-500'],
-                            ['lightbulb', 'insights', 'bg-sky-50 text-sky-600'], ['target', 'plan', 'bg-emerald-50 text-emerald-600'],
                         ];
                     @endphp
                     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -124,7 +140,7 @@
                         <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-600">{{ __('landing.why_eyebrow') }}</p>
                         <h2 class="mt-3 text-3xl font-black tracking-tight text-[#10365D]">{{ __('landing.why_title') }}</h2>
                         <ul class="mt-7 space-y-4">
-                            @foreach(['secure', 'evidence', 'safe_ai', 'simple'] as $reason)
+                            @foreach(['secure', 'evidence', 'focused', 'simple'] as $reason)
                                 <li class="flex items-start gap-3 text-sm font-medium leading-6 text-[#496687]"><span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-emerald-600 text-white"><i data-lucide="check" class="size-3"></i></span>{{ __('landing.why_'.$reason) }}</li>
                             @endforeach
                         </ul>
@@ -138,7 +154,7 @@
                             <div class="grid min-h-[310px] grid-cols-[92px_1fr] bg-[#F8FAFC] sm:grid-cols-[130px_1fr]">
                                 <div class="border-r border-slate-100 bg-white p-3">
                                     <div class="flex items-center gap-2 text-[9px] font-black text-emerald-700"><i data-lucide="heart-pulse" class="size-4"></i>HEALO</div>
-                                    <div class="mt-6 space-y-2">@foreach(['layout-dashboard', 'user-round', 'gauge', 'notebook-pen', 'utensils', 'lightbulb'] as $index => $icon)<div @class(['flex h-7 items-center gap-2 rounded-lg px-2', 'bg-emerald-50 text-emerald-700' => $index === 0, 'text-slate-400' => $index !== 0])><i data-lucide="{{ $icon }}" class="size-3"></i><span class="hidden h-1.5 rounded-full bg-current opacity-30 sm:block" style="width: {{ 26 + ($index % 3) * 8 }}px"></span></div>@endforeach</div>
+                                    <div class="mt-6 space-y-2">@foreach(['layout-dashboard', 'user-round', 'gauge', 'notebook-pen', 'utensils'] as $index => $icon)<div @class(['flex h-7 items-center gap-2 rounded-lg px-2', 'bg-emerald-50 text-emerald-700' => $index === 0, 'text-slate-400' => $index !== 0])><i data-lucide="{{ $icon }}" class="size-3"></i><span class="hidden h-1.5 rounded-full bg-current opacity-30 sm:block" style="width: {{ 26 + ($index % 3) * 8 }}px"></span></div>@endforeach</div>
                                 </div>
                                 <div class="p-4 sm:p-6">
                                     <div class="rounded-xl bg-emerald-50 p-4"><div class="h-2 w-28 rounded-full bg-[#17345C]/70"></div><div class="mt-2 h-1.5 w-44 max-w-full rounded-full bg-emerald-600/20"></div></div>

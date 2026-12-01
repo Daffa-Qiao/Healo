@@ -31,12 +31,6 @@ class DevelopmentSeederTest extends TestCase
         $this->assertNotNull($demo->nutritionProfile);
         $this->assertGreaterThanOrEqual(25, $demo->meals()->count());
         $this->assertDatabaseCount('healthy_menus', 6);
-        $this->assertCount(1, $demo->healthConversations);
-        $this->assertCount(2, $demo->healthConversations->first()->messages);
-        $this->assertCount(1, $demo->symptomAssessments);
-        $this->assertCount(2, $demo->healthGoals);
-        $this->assertCount(1, $demo->healthPlans);
-        $this->assertGreaterThan(0, $demo->healthPlans->first()->tasks()->count());
         $this->assertSame(2, User::count());
     }
 }

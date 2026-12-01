@@ -22,10 +22,6 @@ class DatabaseSeeder extends Seeder
             DemoHealthDataSeeder::class,
             HealthyMenuSeeder::class,
             DemoNutritionDataSeeder::class,
-            DemoHealthAIDataSeeder::class,
-            DemoHealthGoalSeeder::class,
-            DemoHealthPlanSeeder::class,
-            DemoNotificationSeeder::class,
         ]);
     }
 }

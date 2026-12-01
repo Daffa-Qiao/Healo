@@ -1,5 +1,7 @@
 # Activity Diagram Swimlane
 
+> **Referensi historis.** Diagram aktif dan matriks keterlacakannya tersedia pada [Activity Diagrams as-built](../as-built/06-activity-diagrams/README.md), yang menggunakan katalog 43 use case canonical.
+
 Seluruh activity diagram menggunakan swimlane. Hanya User dan Admin yang diperlakukan sebagai aktor. Lane Sistem HEALO menunjukkan tanggung jawab aplikasi, database, scheduler, queue, provider, dan layanan internal; lane tersebut bukan aktor tambahan.
 
 Versi poster visual bergaya infografik tersedia dalam format [PNG](activity-diagram-poster.png) dan [HTML yang dapat diedit](activity-diagram-poster.html).

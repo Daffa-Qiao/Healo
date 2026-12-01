@@ -1,5 +1,7 @@
 # Use Case Diagram
 
+> **Referensi historis.** Source PlantUML dan render aktif tersedia pada [Use Case Diagrams as-built](../as-built/04-use-case-diagrams/README.md), yang menggunakan katalog 43 use case canonical.
+
 Versi poster visual bergaya UML tersedia dalam format [PNG](use-case-diagram-poster.png) dan [HTML yang dapat diedit](use-case-diagram-poster.html).
 
 ![Poster Use Case Diagram HEALO](use-case-diagram-poster.png)

@@ -15,5 +15,3 @@ Artisan::command('nutrition:cleanup-food-images', function () {
 })->purpose('Delete expired private food-analysis images');
 
 Schedule::command('nutrition:cleanup-food-images')->dailyAt('02:30')->withoutOverlapping();
-Schedule::command('healo:send-reminders --respect-preferences')->everyFifteenMinutes()->withoutOverlapping();
-Schedule::command('healo:deliver-notifications')->everyMinute()->withoutOverlapping();

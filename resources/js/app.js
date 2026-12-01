@@ -1,5 +1,4 @@
 import './bootstrap';
-import './echo';
 
 import Alpine from 'alpinejs';
 import {
@@ -18,24 +17,6 @@ window.Healo = {
         return (await import('datatables.net-dt')).default;
     },
     alert: async () => (await import('sweetalert2')).default,
-    notificationCenter: (initialItems, initialCount, userId) => ({
-        sidebarOpen: false,
-        sidebarCollapsed: localStorage.getItem('healo-sidebar') === 'collapsed',
-        notificationOpen: false,
-        languageOpen: false,
-        userOpen: false,
-        notifications: initialItems,
-        unreadCount: initialCount,
-        init() {
-            if (!window.Echo || !userId) return;
-            window.Echo.private(`users.${userId}.notifications`)
-                .listen('.notification.created', ({ notification }) => {
-                    this.notifications = [notification, ...this.notifications.filter((item) => item.id !== notification.id)].slice(0, 5);
-                    this.unreadCount += 1;
-                    window.Healo.toast(notification.title, notification.message);
-                });
-        },
-    }),
     toast: async (title, text) => {
         const Swal = (await import('sweetalert2')).default;
         Swal.fire({ toast: true, position: 'top-end', icon: 'info', title, text, showConfirmButton: false, timer: 4500, timerProgressBar: true });

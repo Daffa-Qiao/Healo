@@ -1,5 +1,7 @@
 # Use Case Description
 
+> **Referensi historis.** Spesifikasi aktif menggunakan [BAB V — Kebutuhan Pengguna dan Use Case](../as-built/BAB-V-kebutuhan-pengguna-dan-use-case.md) serta [43 use case description as-built](../as-built/03-use-case-descriptions/README.md). ID `UC-01`–`UC-39` pada dokumen ini tidak digunakan sebagai ID canonical terbaru.
+
 ## Aturan umum
 
 - Untuk area privat, autentikasi adalah prasyarat. Route web kesehatan memakai middleware email terverifikasi; endpoint API privat saat ini memakai Sanctum dan throttle tanpa middleware `verified`.

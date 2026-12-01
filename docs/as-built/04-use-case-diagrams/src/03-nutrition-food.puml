@@ -10,7 +10,7 @@ skinparam ArrowColor #334155
 skinparam ActorBorderColor #0F4C81
 skinparam UsecaseBorderColor #D97706
 skinparam UsecaseBackgroundColor #FFFBEB
-
+  
 actor User as USER
 
 rectangle "HEALO" #FFFFFF {

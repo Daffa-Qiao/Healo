@@ -2,6 +2,8 @@
 
 Dokumen ini memetakan implementasi aplikasi HEALO per 26 Oktober 2026. Sumber analisis utama adalah route web/API, controller, Form Request, policy, service, model, migration, test, dan `docs/implementation-roadmap.md`.
 
+> **Baseline terbaru:** gunakan [BAB V — Kebutuhan Pengguna dan Use Case](../as-built/BAB-V-kebutuhan-pengguna-dan-use-case.md) dan [dokumentasi as-built](../as-built/README.md). Keduanya memuat katalog stabil **43 use case terimplementasi**, memisahkan fitur **PLANNED**, dan menyediakan keterlacakan ke bukti implementasi. Dokumen dalam folder ini adalah sintesis awal dan dipertahankan sebagai referensi historis.
+
 ## Paket dokumen
 
 1. [Pemetaan product backlog ke use case](01-product-backlog-use-case-map.md)

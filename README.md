@@ -162,7 +162,9 @@ Conversation content and stored assessments remain encrypted at rest. Configure 
 - [Architecture plan](docs/architecture.md)
 - [Database ERD and migration inventory](docs/database-erd.md)
 - [Routes, pages, components and implementation roadmap](docs/implementation-roadmap.md)
-- [Product backlog, use cases, activity diagrams, use case diagrams, and class diagrams](docs/system-analysis/README.md)
+- [BAB V — Kebutuhan Pengguna dan Use Case](docs/as-built/BAB-V-kebutuhan-pengguna-dan-use-case.md)
+- [Dokumentasi as-built: backlog, use case, activity, dan class diagram](docs/as-built/README.md)
+- [Dokumentasi analisis sistem awal (referensi historis)](docs/system-analysis/README.md)
 
 ## Safety boundary
 

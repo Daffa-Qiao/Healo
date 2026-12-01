@@ -1,0 +1,55 @@
+﻿@startuml
+title HEALO - Use Case Diagram
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "User" as User
+actor "Admin" as Admin
+
+rectangle "Sistem HEALO" {
+  usecase "Mendaftar Akun" as UC01
+  usecase "Melakukan Login" as UC02
+  usecase "Mengelola Profil\nKesehatan" as UC03
+  usecase "Mencatat BMI" as UC04
+  usecase "Mengelola Jurnal\nKesehatan" as UC05
+  usecase "Mengatur Profil\nNutrisi" as UC06
+  usecase "Mengelola Catatan\nMakanan" as UC07
+  usecase "Melihat Ringkasan\nNutrisi" as UC08
+  usecase "Mengisi Kalori\nMakanan" as UC09
+  usecase "Mengunggah Foto\nMakanan" as UploadPhoto
+  usecase "Mengonfirmasi\nHasil" as UC10
+  usecase "Mengelola Akun" as UC11
+  usecase "Menelusuri Menu\nSehat" as UC12
+  usecase "Mengelola Master Data\nMenu Sehat" as UC13
+}
+
+User -- UC01
+User -- UC02
+User -- UC03
+User -- UC04
+User -- UC05
+User -- UC06
+User -- UC07
+User -- UC08
+User -- UC09
+User -- UC10
+User -- UC11
+User -- UC12
+Admin -- UC02
+Admin -- UC13
+
+UC09 ..> UploadPhoto : <<include>>
+UC10 ..> UC09 : <<extend>>\n[User memilih konfirmasi setelah review]
+note bottom of UploadPhoto
+  Upload foto adalah bagian wajib UC-09,
+  bukan use case mandiri bernomor. Provider analisis
+  adalah integrasi teknis, bukan aktor.
+end note
+note right of UC09
+  Setelah meninjau draft, User memilih konfirmasi
+  (UC-10) atau membatalkan. Jika batal, draft dan
+  foto dihapus; Meal dan MealItem tidak dibuat.
+end note
+
+@enduml

@@ -5,13 +5,8 @@
         ['route' => 'bmi.index', 'active' => 'bmi.*', 'icon' => 'chart-no-axes-combined', 'label' => __('healo.bmi')],
         ['route' => 'health-journals.index', 'active' => ['health-journals.*', 'health-journal-entries.*'], 'icon' => 'notebook-pen', 'label' => __('healo.journal')],
         ['route' => 'nutrition.index', 'active' => ['nutrition.*', 'meals.*', 'meal-items.*', 'food-analysis.*', 'healthy-menus.*'], 'icon' => 'utensils', 'label' => __('healo.nutrition')],
-        ['route' => 'health-assistant.index', 'active' => 'health-assistant.*', 'icon' => 'message-circle-heart', 'label' => __('health_ai.assistant_short')],
-        ['route' => 'symptom-checker.create', 'active' => 'symptom-checker.*', 'icon' => 'shield-check', 'label' => __('healo.symptom_checker_short')],
-        ['route' => 'health-insights.index', 'active' => 'health-insights.*', 'icon' => 'lightbulb', 'label' => __('healo.insights_short')],
-        ['route' => 'health-plan.index', 'active' => 'health-plan.*', 'icon' => 'calendar-check-2', 'label' => __('wellness.nav_title')],
-        ['route' => 'health-goals.index', 'active' => 'health-goals.*', 'icon' => 'target', 'label' => __('healo.health_goals_short')],
     ];
-    $mobileNav = collect($userNav)->only([0, 3, 4, 5, 8]);
+    $mobileNav = collect($userNav);
 @endphp
 
 <div x-cloak x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-slate-950/35 lg:hidden"></div>
@@ -43,7 +38,7 @@
 </aside>
 
 @unless(Auth::user()->isAdmin())
-<nav class="fixed inset-x-3 bottom-3 z-40 rounded-2xl border border-slate-200 bg-white/95 p-1.5 shadow-xl backdrop-blur lg:hidden" aria-label="{{ __('healo.mobile_navigation') }}">
+<nav class="mobile-nav fixed inset-x-3 bottom-3 z-40 rounded-2xl border border-slate-200 bg-white/95 p-1.5 shadow-xl backdrop-blur lg:hidden" aria-label="{{ __('healo.mobile_navigation') }}">
     <div class="grid grid-cols-5">@foreach($mobileNav as $item)<a href="{{ route($item['route']) }}" @class(['flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-semibold', 'bg-emerald-50 text-emerald-800' => request()->routeIs($item['active']), 'text-slate-500' => !request()->routeIs($item['active'])])><i data-lucide="{{ $item['icon'] }}" class="size-5"></i><span class="max-w-full truncate px-1">{{ $item['label'] }}</span></a>@endforeach</div>
 </nav>
 @endunless

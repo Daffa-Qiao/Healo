@@ -109,34 +109,4 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(FoodAnalysis::class);
     }
-
-    public function healthConversations(): HasMany
-    {
-        return $this->hasMany(HealthConversation::class);
-    }
-
-    public function symptomAssessments(): HasMany
-    {
-        return $this->hasMany(SymptomAssessment::class);
-    }
-
-    public function healthGoals(): HasMany
-    {
-        return $this->hasMany(HealthGoal::class);
-    }
-
-    public function healthPlans(): HasMany
-    {
-        return $this->hasMany(HealthPlan::class);
-    }
-
-    public function userNotifications(): HasMany
-    {
-        return $this->hasMany(UserNotification::class);
-    }
-
-    public function notificationPreference(): HasOne
-    {
-        return $this->hasOne(NotificationPreference::class);
-    }
 }

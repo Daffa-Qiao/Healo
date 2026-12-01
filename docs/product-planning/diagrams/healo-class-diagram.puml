@@ -1,0 +1,223 @@
+@startuml
+title Class Diagram HEALO
+skinparam classAttributeIconSize 0
+skinparam classHeaderBackgroundColor #247A69
+skinparam classHeaderFontColor white
+skinparam shadowing false
+left to right direction
+package "Personal Health Records" {
+class User {
+  id: bigint
+  name: string
+  email: string
+  email_verified_at: timestamp?
+  password: string
+  role: string
+  locale: string
+  avatar_path: string?
+  remember_token: string?
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp?
+  --
+  isAdmin(): bool
+  healthProfile(): HasOne
+  bmiRecords(): HasMany
+  healthJournals(): HasMany
+  healthJournalEntries(): HasManyThrough
+  nutritionProfile(): HasOne
+  meals(): HasMany
+  mealItems(): HasManyThrough
+  nutritionDailySummaries(): HasMany
+  foodAnalyses(): HasMany
+}
+class HealthProfile {
+  id: bigint
+  user_id: bigint (unique, FK)
+  height_cm: decimal?
+  weight_kg: decimal?
+  birth_date: date?
+  gender: string?
+  activity_level: string?
+  health_goal: string?
+  health_conditions: text? (encrypted)
+  allergies: text? (encrypted)
+  consented_at: timestamp?
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  user(): BelongsTo
+}
+class BmiRecord {
+  id: bigint
+  user_id: bigint (FK)
+  height_cm: decimal
+  weight_kg: decimal
+  bmi: decimal
+  category: string
+  measured_at: timestamp
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  user(): BelongsTo
+}
+class HealthJournal {
+  id: bigint
+  user_id: bigint (FK)
+  title: string
+  journal_date: date
+  mood: string?
+  weight_kg: decimal?
+  systolic: smallint?
+  diastolic: smallint?
+  sleep_hours: decimal?
+  water_liters: decimal?
+  exercise_minutes: smallint?
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp?
+  --
+  user(): BelongsTo
+  entries(): HasMany
+  entryContent(type): ?string
+  symptomList(): list<string>
+}
+class HealthJournalEntry {
+  id: bigint
+  health_journal_id: bigint (FK)
+  type: string
+  content: text (encrypted)
+  sort_order: smallint
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  journal(): BelongsTo
+}
+class AuditLog {
+  id: bigint
+  actor_id: bigint? (FK)
+  action: string
+  subject_type: string?
+  subject_id: bigint?
+  safe_metadata: json?
+  ip_hash: string?
+  user_agent: string?
+  created_at: timestamp
+  --
+  actor(): BelongsTo
+  subject(): MorphTo
+}
+}
+package "Nutrition and Food" {
+class NutritionProfile {
+  id: bigint
+  user_id: bigint (unique, FK)
+  daily_calorie_target: smallint
+  activity_level: string
+  goal: string
+  diet_preference: string
+  food_preferences: text? (encrypted)
+  target_source: string
+  calculated_at: timestamp?
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  user(): BelongsTo
+}
+class Meal {
+  id: bigint
+  user_id: bigint (FK)
+  meal_date: date
+  meal_type: string
+  notes: text? (encrypted)
+  total_calories: decimal
+  created_at: timestamp
+  updated_at: timestamp
+  deleted_at: timestamp?
+  --
+  user(): BelongsTo
+  items(): HasMany
+}
+class MealItem {
+  id: bigint
+  meal_id: bigint (FK)
+  food_name: string
+  serving_size: decimal
+  serving_unit: string
+  calories: decimal
+  protein_g: decimal
+  carbohydrates_g: decimal
+  fat_g: decimal
+  source: string
+  confidence: decimal?
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  meal(): BelongsTo
+}
+class NutritionDailySummary {
+  id: bigint
+  user_id: bigint (FK)
+  summary_date: date
+  calorie_target: smallint
+  calories_consumed: decimal
+  calories_remaining: decimal
+  meals_logged: smallint
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  user(): BelongsTo
+}
+class FoodAnalysis {
+  id: bigint
+  user_id: bigint (FK)
+  image_path: text? (encrypted)
+  status: string
+  result: text? (encrypted)
+  confidence: decimal?
+  provider: string?
+  failure_code: text? (encrypted)
+  analyzed_at: timestamp?
+  confirmed_at: timestamp?
+  expires_at: timestamp?
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  user(): BelongsTo
+}
+class HealthyMenu {
+  id: bigint
+  name: string
+  slug: string (unique)
+  meal_type: string
+  diet_preference: string
+  calories: decimal
+  protein_g: decimal
+  carbohydrates_g: decimal
+  fat_g: decimal
+  ingredients: json
+  preparation: text
+  source: string
+  attribution: string?
+  active: boolean
+  created_at: timestamp
+  updated_at: timestamp
+  --
+  # casts(): array
+}
+}
+User "1" -- "0..1" HealthProfile
+User "1" -- "0..*" BmiRecord
+User "1" -- "0..*" HealthJournal
+User "1" -- "0..*" AuditLog
+User "1" -- "0..1" NutritionProfile
+User "1" -- "0..*" Meal
+User "1" -- "0..*" NutritionDailySummary
+User "1" -- "0..*" FoodAnalysis
+HealthJournal "1" *-- "0..*" HealthJournalEntry
+Meal "1" *-- "0..*" MealItem
+note bottom of HealthyMenu : Katalog sistem; tanpa foreign key ke User.
+note bottom of AuditLog : actor_id nullable; subject memakai relasi polymorphic.
+note "Controller actions aktual:
+ProfileController: edit, update, destroy; HealthProfileController: edit, update; BmiRecordController: index, store, show, destroy; HealthJournalController: index, create, store, show, edit, update, destroy; HealthJournalEntryController: store, update, destroy; NutritionProfileController: edit, update; MealController: index, create, store, show, edit, update, destroy; MealItemController: store, update, destroy; NutritionSummaryController: today, weekly; FoodAnalysisController: create, store, show, image, confirm, destroy; HealthyMenuController: index; LocaleController: update; AdminDashboardController: __invoke." as ControllerActions
+@enduml

@@ -1,5 +1,7 @@
 # Class Diagram
 
+> **Referensi historis.** Source PlantUML dan render aktif tersedia pada [Class Diagrams as-built](../as-built/05-class-diagrams/README.md). Gunakan versi as-built untuk keterlacakan dengan use case canonical.
+
 Diagram ini merepresentasikan class/model yang benar-benar ada pada aplikasi. Tabel yang hanya muncul sebagai rencana pada ERD lama (`foods`, `food_scans`, `food_logs`, `menus`, `ai_usage_logs`, dan sejenisnya) tidak dimasukkan karena tidak memiliki model/migration aktif saat analisis ini dibuat.
 
 Notasi:

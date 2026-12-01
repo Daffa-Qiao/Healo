@@ -2,6 +2,11 @@
 
 Dokumentasi ini direkonstruksi dari implementasi aktual HEALO. Setiap klaim harus dapat ditelusuri ke source code, skema, konfigurasi aman, atau pengujian. Dokumen lama diperlakukan sebagai referensi, bukan sebagai bukti implementasi.
 
+## Dokumen utama
+
+- [BAB V — Kebutuhan Pengguna dan Use Case](BAB-V-kebutuhan-pengguna-dan-use-case.md) menyatukan kebutuhan fungsional/nonfungsional, katalog 43 use case terimplementasi, aturan lintas use case, batas fitur planned, serta tautan ke spesifikasi dan diagram rinci.
+- Detail rekonstruksi dan bukti implementasi tetap disusun per fase pada tabel status di bawah.
+
 ## Status pengerjaan
 
 | Fase | Status | Artefak |

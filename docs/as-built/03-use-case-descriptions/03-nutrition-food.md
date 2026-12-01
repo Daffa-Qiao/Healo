@@ -1,30 +1,30 @@
-# Nutrition, Meal, Food Analysis, dan Healthy Menu
+# Nutrisi, Catatan Makan, Analisis Makanan, dan Menu Sehat
 
 ## UC-NUT-01 — Mengelola Profil dan Target Nutrisi
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-NUT-01 |
-| Use Case Name | Mengelola Profil dan Target Nutrisi |
-| Goal | Menyimpan preferensi nutrisi dan menetapkan target kalori aman secara otomatis atau manual. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Tidak ada. |
-| Stakeholders and Interests | User ingin target relevan; safety membutuhkan floor/ceiling dan data kesehatan cukup. |
-| Trigger | User membuka profil nutrisi atau mengirim perubahan/recalculate. |
-| Preconditions | User terautentikasi; kalkulasi otomatis membutuhkan HealthProfile yang cukup. |
-| Postconditions | Satu NutritionProfile milik user dibuat/diperbarui dengan target dan sumbernya. |
-| Business Rules | Target dibatasi 1.200–4.500 kkal; kalkulasi memakai Mifflin-St Jeor, activity, dan goal adjustment; target manual tidak memerlukan input ulang profil kesehatan. |
-| Data Requirements | Activity level, goal, diet preference, food preferences, daily calorie target, target source. |
-| Authorization and Privacy Considerations | Owner dari auth context; food preferences terenkripsi; admin tidak bypass. |
-| Related Backlog Items | RB-NUT-001 |
-| Related Requirements | `NutritionProfileRequest`, `CalorieTargetService`, profile service/policy. |
-| Related Test Cases | `NutritionProfileTest.php`; `CalorieTargetServiceTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
-| Implementation Evidence | nutrition profile web/API controllers; services/model/migration/resource |
-| Assumptions and Open Questions | Formula target adalah estimasi wellness dan bukan prescription diet klinis. |
+| ID Use Case | UC-NUT-01 |
+| Nama Use Case | Mengelola Profil dan Target Nutrisi |
+| Deskripsi dan Tujuan | Menyimpan preferensi nutrisi serta menetapkan target kalori dalam batas aman secara otomatis atau manual. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Tidak ada. |
+| Pemangku Kepentingan dan Kepentingannya | User ingin target relevan; safety membutuhkan floor/ceiling dan data kesehatan cukup. |
+| Pemicu | User membuka profil nutrisi atau mengirim perubahan/recalculate. |
+| Prasyarat | User terautentikasi; kalkulasi otomatis membutuhkan HealthProfile yang cukup. |
+| Pascakondisi | Satu NutritionProfile milik user dibuat/diperbarui dengan target dan sumbernya. |
+| Aturan Bisnis | Target dibatasi 1.200–4.500 kkal; kalkulasi memakai Mifflin-St Jeor, activity, dan goal adjustment; target manual tidak memerlukan input ulang profil kesehatan. |
+| Kebutuhan Data | Activity level, goal, diet preference, food preferences, daily calorie target, target source. |
+| Pertimbangan Otorisasi dan Privasi | Owner dari auth context; food preferences terenkripsi; admin tidak bypass. |
+| Backlog Terkait | RB-NUT-001 |
+| Persyaratan Terkait | `NutritionProfileRequest`, `CalorieTargetService`, profile service/policy. |
+| Kasus Uji Terkait | `NutritionProfileTest.php`; `CalorieTargetServiceTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
+| Bukti Implementasi | nutrition profile web/API controllers; services/model/migration/resource |
+| Asumsi dan Pertanyaan Terbuka | Formula target adalah estimasi wellness dan bukan prescription diet klinis. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User membuka profil nutrisi.
 2. HEALO memuat profil nutrisi dan data kesehatan milik user.
@@ -33,41 +33,41 @@
 5. Untuk otomatis, CalorieTargetService menghitung target dalam batas aman.
 6. HEALO meng-upsert NutritionProfile dan mengembalikan hasil.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — User memilih target manual yang valid; kalkulasi kesehatan tidak dijalankan.
 - A2 — Profil nutrisi belum ada; HEALO membuat satu record.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — HealthProfile tidak cukup untuk recalculate; HEALO menolak dengan pesan validasi.
 - E2 — Target/preferensi di luar aturan; tidak disimpan.
 
 ## UC-NUT-02 — Melihat Ringkasan Nutrisi
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-NUT-02 |
-| Use Case Name | Melihat Ringkasan Nutrisi |
-| Goal | Membandingkan asupan harian/mingguan dengan target kalori dan makro. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Tidak ada. |
-| Stakeholders and Interests | User ingin angka berlabel dan berdasarkan meal aktual; sistem harus menghindari total dari client. |
-| Trigger | User membuka dashboard nutrisi atau endpoint today/summary. |
-| Preconditions | User terautentikasi; web email verified. |
-| Postconditions | NutritionDailySummary tersinkron dan ringkasan ditampilkan. |
-| Business Rules | Total berasal dari MealItem owner-scoped; hari tanpa data tetap dinyatakan kosong/zero sesuai service; periode weekly ditentukan server. |
-| Data Requirements | Meal/MealItem, calories, protein_g, carbohydrates_g, fat_g, daily target, meal type/date. |
-| Authorization and Privacy Considerations | Query dan summary hanya milik user; resource asing tidak diterima. |
-| Related Backlog Items | RB-NUT-002 |
-| Related Requirements | `NutritionSummaryService`, dashboard/API summary controllers. |
-| Related Test Cases | `NutritionDashboardAndMenuTest.php`; `PhaseThreeApiTest.php` |
-| Implementation Evidence | `NutritionDashboardController`; `NutritionSummaryController`; summary service/model/resource |
-| Assumptions and Open Questions | Ringkasan adalah estimasi berdasarkan input/AI estimate user, bukan hasil laboratorium. |
+| ID Use Case | UC-NUT-02 |
+| Nama Use Case | Melihat Ringkasan Nutrisi |
+| Deskripsi dan Tujuan | Membandingkan asupan harian dan mingguan dengan target kalori serta makronutrien pengguna. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Tidak ada. |
+| Pemangku Kepentingan dan Kepentingannya | User ingin angka berlabel dan berdasarkan meal aktual; sistem harus menghindari total dari client. |
+| Pemicu | User membuka dashboard nutrisi atau endpoint today/summary. |
+| Prasyarat | User terautentikasi; web email verified. |
+| Pascakondisi | NutritionDailySummary tersinkron dan ringkasan ditampilkan. |
+| Aturan Bisnis | Total berasal dari MealItem owner-scoped; hari tanpa data tetap dinyatakan kosong/zero sesuai service; periode weekly ditentukan server. |
+| Kebutuhan Data | Meal/MealItem, calories, protein_g, carbohydrates_g, fat_g, daily target, meal type/date. |
+| Pertimbangan Otorisasi dan Privasi | Query dan summary hanya milik user; resource asing tidak diterima. |
+| Backlog Terkait | RB-NUT-002 |
+| Persyaratan Terkait | `NutritionSummaryService`, dashboard/API summary controllers. |
+| Kasus Uji Terkait | `NutritionDashboardAndMenuTest.php`; `PhaseThreeApiTest.php` |
+| Bukti Implementasi | `NutritionDashboardController`; `NutritionSummaryController`; summary service/model/resource |
+| Asumsi dan Pertanyaan Terbuka | Ringkasan adalah estimasi berdasarkan input/AI estimate user, bukan hasil laboratorium. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User membuka ringkasan.
 2. HEALO mengambil NutritionProfile, meal, dan item milik user.
@@ -75,40 +75,40 @@
 4. Service membentuk tren dan statistik mingguan.
 5. HEALO menampilkan target, consumed/remaining, distribusi meal type, dan tren dengan label satuan.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — Profil belum ada; HEALO menampilkan ajakan mengatur target.
 - A2 — Meal belum ada; HEALO menampilkan empty state tanpa angka fiktif.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — Token/session invalid; middleware menolak.
 
 ## UC-MEAL-01 — Mengelola Catatan Makan
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-MEAL-01 |
-| Use Case Name | Mengelola Catatan Makan |
-| Goal | Membuat, melihat, memperbarui, dan menghapus meal pada tanggal/jenis makan tertentu. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Tidak ada. |
-| Stakeholders and Interests | User ingin pencatatan fleksibel; summary membutuhkan meal konsisten. |
-| Trigger | User membuka daftar/form/detail atau mengirim create/update/delete. |
-| Preconditions | User terautentikasi; web email verified. |
-| Postconditions | Meal owner-scoped berubah dan daily summary dihitung ulang. |
-| Business Rules | Meal date tidak boleh masa depan; meal type harus enum; notes opsional dan terenkripsi. |
-| Data Requirements | Meal date, meal type, notes, relasi items, total calories/macro. |
-| Authorization and Privacy Considerations | Owner query/policy; admin tanpa bypass; client user ID diabaikan/tidak diterima. |
-| Related Backlog Items | RB-MEAL-001 |
-| Related Requirements | `MealRequest`, `MealService`, meal policy/resource. |
-| Related Test Cases | `MealFeatureTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
-| Implementation Evidence | meal web/API controllers; service/model/migration/policy/resource |
-| Assumptions and Open Questions | Delete behavior mengikuti implementasi model/service; tidak ada sharing meal. |
+| ID Use Case | UC-MEAL-01 |
+| Nama Use Case | Mengelola Catatan Makan |
+| Deskripsi dan Tujuan | Membuat, melihat, memperbarui, dan menghapus catatan makan pada tanggal serta jenis makan tertentu. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Tidak ada. |
+| Pemangku Kepentingan dan Kepentingannya | User ingin pencatatan fleksibel; summary membutuhkan meal konsisten. |
+| Pemicu | User membuka daftar/form/detail atau mengirim create/update/delete. |
+| Prasyarat | User terautentikasi; web email verified. |
+| Pascakondisi | Meal owner-scoped berubah dan daily summary dihitung ulang. |
+| Aturan Bisnis | Meal date tidak boleh masa depan; meal type harus enum; notes opsional dan terenkripsi. |
+| Kebutuhan Data | Meal date, meal type, notes, relasi items, total calories/macro. |
+| Pertimbangan Otorisasi dan Privasi | Owner query/policy; admin tanpa bypass; client user ID diabaikan/tidak diterima. |
+| Backlog Terkait | RB-MEAL-001 |
+| Persyaratan Terkait | `MealRequest`, `MealService`, meal policy/resource. |
+| Kasus Uji Terkait | `MealFeatureTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
+| Bukti Implementasi | meal web/API controllers; service/model/migration/policy/resource |
+| Asumsi dan Pertanyaan Terbuka | Delete behavior mengikuti implementasi model/service; tidak ada sharing meal. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User memilih create/update meal.
 2. User memasukkan tanggal, meal type, dan notes.
@@ -116,41 +116,41 @@
 4. HEALO menyinkronkan total serta daily summary.
 5. HEALO menampilkan detail/resource meal.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — User melihat index/detail tanpa mutasi.
 - A2 — User menghapus meal; policy diperiksa dan summary hari terkait disinkronkan.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — Tanggal/type invalid; validation error.
 - E2 — Meal bukan milik user; not found/forbidden.
 
 ## UC-MEAL-02 — Mengelola Item Makanan
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-MEAL-02 |
-| Use Case Name | Mengelola Item Makanan |
-| Goal | Menambah, mengoreksi, atau menghapus makanan beserta nilai nutrisinya pada meal. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Tidak ada. |
-| Stakeholders and Interests | User membutuhkan arti setiap angka; kalkulasi membutuhkan satuan dan range valid. |
-| Trigger | User mengirim create/update/delete MealItem. |
-| Preconditions | Meal/MealItem induk dimiliki user. |
-| Postconditions | Item dan agregat Meal/NutritionDailySummary konsisten. |
-| Business Rules | Nilai negatif/absurd ditolak; calories/protein/carbohydrates/fat tidak boleh menjadi angka tanpa label; source mencatat manual/AI estimate. |
-| Data Requirements | Food name, serving size, serving unit, calories, protein_g, carbohydrates_g, fat_g, source, confidence opsional. |
-| Authorization and Privacy Considerations | Kepemilikan diturunkan melalui Meal; policy melarang akses silang user. |
-| Related Backlog Items | RB-MEAL-002 |
-| Related Requirements | `MealItemRequest`, item service, totals/summary synchronization. |
-| Related Test Cases | `MealFeatureTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
-| Implementation Evidence | item web/API controllers; service/model/migration/policy/resource |
-| Assumptions and Open Questions | Nilai manual/AI adalah input/estimasi user dan tidak diverifikasi terhadap database nutrisi eksternal. |
+| ID Use Case | UC-MEAL-02 |
+| Nama Use Case | Mengelola Item Makanan |
+| Deskripsi dan Tujuan | Menambah, mengoreksi, atau menghapus item makanan beserta nilai nutrisinya pada suatu catatan makan. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Tidak ada. |
+| Pemangku Kepentingan dan Kepentingannya | User membutuhkan arti setiap angka; kalkulasi membutuhkan satuan dan range valid. |
+| Pemicu | User mengirim create/update/delete MealItem. |
+| Prasyarat | Meal/MealItem induk dimiliki user. |
+| Pascakondisi | Item dan agregat Meal/NutritionDailySummary konsisten. |
+| Aturan Bisnis | Nilai negatif/absurd ditolak; calories/protein/carbohydrates/fat tidak boleh menjadi angka tanpa label; source mencatat manual/AI estimate. |
+| Kebutuhan Data | Food name, serving size, serving unit, calories, protein_g, carbohydrates_g, fat_g, source, confidence opsional. |
+| Pertimbangan Otorisasi dan Privasi | Kepemilikan diturunkan melalui Meal; policy melarang akses silang user. |
+| Backlog Terkait | RB-MEAL-002 |
+| Persyaratan Terkait | `MealItemRequest`, item service, totals/summary synchronization. |
+| Kasus Uji Terkait | `MealFeatureTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
+| Bukti Implementasi | item web/API controllers; service/model/migration/policy/resource |
+| Asumsi dan Pertanyaan Terbuka | Nilai manual/AI adalah input/estimasi user dan tidak diverifikasi terhadap database nutrisi eksternal. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User membuka meal miliknya.
 2. User mengisi nama makanan, porsi/satuan, kalori, protein, karbohidrat, dan lemak.
@@ -159,41 +159,41 @@
 5. Service menghitung ulang total meal dan summary harian.
 6. HEALO menampilkan nilai dengan label dan satuan.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — Nilai makro opsional tidak diisi; service menggunakan nilai default sesuai request/service.
 - A2 — User mengubah atau menghapus item; agregat dihitung ulang.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — Nilai negatif, serving nol, atau nilai melebihi batas; request ditolak.
 - E2 — Meal/item bukan milik user; akses ditolak.
 
 ## UC-FOOD-01 — Memindai Foto Makanan
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-FOOD-01 |
-| Use Case Name | Memindai Foto Makanan |
-| Goal | Menghasilkan draft estimasi makanan/nutrisi dari foto tanpa langsung membuat meal. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | FoodAnalysisProvider aktif: Groq bila terkonfigurasi atau LocalDemo fallback. |
-| Stakeholders and Interests | User ingin pencatatan cepat; privacy ingin storage privat; safety ingin hasil terstruktur dan review wajib. |
-| Trigger | User mengunggah foto. |
-| Preconditions | User terautentikasi; file memenuhi MIME/size; belum melewati limit 5 request/menit. |
-| Postconditions | FoodAnalysis berstatus review dengan result/confidence, atau failed tanpa Meal; foto disimpan privat sementara hanya pada jalur berhasil. |
-| Business Rules | Max upload mengikuti config (default 5 MB); hasil selalu draft; Meal tidak dibuat saat analyze; retention default 30 hari. |
-| Data Requirements | File image, private path, status, result items, confidence, provider/model, timestamps/expiry. |
-| Authorization and Privacy Considerations | Direktori per user, disk local/private, path/result encrypted, error tidak membuka respons provider. |
-| Related Backlog Items | RB-FOOD-001 |
-| Related Requirements | `FoodAnalysisRequest`, provider contract, strict schema, throttle, private storage. |
-| Related Test Cases | `FoodAnalysisFeatureTest.php`; `GroqFoodAnalysisProviderTest.php`; `PhaseThreeApiTest.php` |
-| Implementation Evidence | food analysis controllers/service; provider interface/adapters; config nutrition/services |
-| Assumptions and Open Questions | Akurasi live provider tidak dijamin dan belum diuji dengan credential produksi. |
+| ID Use Case | UC-FOOD-01 |
+| Nama Use Case | Memindai Foto Makanan |
+| Deskripsi dan Tujuan | Menghasilkan draft estimasi makanan dan nutrisi dari foto tanpa langsung membuat catatan makan. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | FoodAnalysisProvider aktif: Groq bila terkonfigurasi atau LocalDemo fallback. |
+| Pemangku Kepentingan dan Kepentingannya | User ingin pencatatan cepat; privacy ingin storage privat; safety ingin hasil terstruktur dan review wajib. |
+| Pemicu | User mengunggah foto. |
+| Prasyarat | User terautentikasi; file memenuhi MIME/size; belum melewati limit 5 request/menit. |
+| Pascakondisi | FoodAnalysis berstatus review dengan result/confidence, atau failed tanpa Meal; foto disimpan privat sementara hanya pada jalur berhasil. |
+| Aturan Bisnis | Max upload mengikuti config (default 5 MB); hasil selalu draft; Meal tidak dibuat saat analyze; retention default 30 hari. |
+| Kebutuhan Data | File image, private path, status, result items, confidence, provider/model, timestamps/expiry. |
+| Pertimbangan Otorisasi dan Privasi | Direktori per user, disk local/private, path/result encrypted, error tidak membuka respons provider. |
+| Backlog Terkait | RB-FOOD-001 |
+| Persyaratan Terkait | `FoodAnalysisRequest`, provider contract, strict schema, throttle, private storage. |
+| Kasus Uji Terkait | `FoodAnalysisFeatureTest.php`; `GroqFoodAnalysisProviderTest.php`; `PhaseThreeApiTest.php` |
+| Bukti Implementasi | food analysis controllers/service; provider interface/adapters; config nutrition/services |
+| Asumsi dan Pertanyaan Terbuka | Akurasi live provider tidak dijamin dan belum diuji dengan credential produksi. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User memilih dan mengunggah foto.
 2. HEALO memvalidasi file dan rate limit.
@@ -203,41 +203,41 @@
 6. HEALO menyimpan result, confidence, provider, analyzed_at, dan status review.
 7. HEALO membawa User ke tahap review; belum ada Meal dibuat.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — Groq tidak dikonfigurasi/API key kosong; binding memakai LocalDemo provider.
 - A2 — Confidence di bawah threshold; HEALO menandai low-confidence agar review lebih jelas.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — File invalid/terlalu besar atau throttle terlampaui; file tidak diproses.
 - E2 — Provider/schema gagal; HEALO menghapus file, menandai failed, mencatat warning aman, dan tidak membuat Meal.
 
 ## UC-FOOD-02 — Meninjau dan Mengonfirmasi Hasil Analisis Makanan
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-FOOD-02 |
-| Use Case Name | Meninjau dan Mengonfirmasi Hasil Analisis Makanan |
-| Goal | Memastikan User memahami dan mengoreksi hasil AI sebelum menyimpannya sebagai meal. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Tidak ada pemanggilan AI baru pada konfirmasi. |
-| Stakeholders and Interests | User membutuhkan kontrol; data nutrition membutuhkan label/range yang eksplisit. |
-| Trigger | User membuka draft review lalu mengirim nilai final. |
-| Preconditions | FoodAnalysis milik user, status review, belum confirmed. |
-| Postconditions | Satu Meal beserta items dibuat secara transaction; analysis confirmed; foto privat dihapus. |
-| Business Rules | 1–20 foods; tanggal tidak masa depan; setiap item wajib nama, serving size/unit, calories; makro optional namun tervalidasi; konfirmasi hanya sekali. |
-| Data Requirements | Meal date/type/notes dan per-item: food name, serving size/unit, calories, protein_g, carbohydrates_g, fat_g. |
-| Authorization and Privacy Considerations | Policy/owner query; image response private/no-store; corrected values tetap owner-scoped. |
-| Related Backlog Items | RB-FOOD-002 |
-| Related Requirements | `FoodAnalysisConfirmationRequest`, DB transaction, MealService createWithItems. |
-| Related Test Cases | `FoodAnalysisFeatureTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
-| Implementation Evidence | `FoodAnalysisController::show/confirm`; `FoodAnalysisService::confirm`; result view |
-| Assumptions and Open Questions | User bertanggung jawab memeriksa estimasi; aplikasi tidak mempunyai database referensi eksternal untuk validasi kebenaran nutrisi. |
+| ID Use Case | UC-FOOD-02 |
+| Nama Use Case | Meninjau dan Mengonfirmasi Hasil Analisis Makanan |
+| Deskripsi dan Tujuan | Memastikan pengguna meninjau dan mengoreksi hasil AI sebelum menyimpannya sebagai catatan makan. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Tidak ada pemanggilan AI baru pada konfirmasi. |
+| Pemangku Kepentingan dan Kepentingannya | User membutuhkan kontrol; data nutrition membutuhkan label/range yang eksplisit. |
+| Pemicu | User membuka draft review lalu mengirim nilai final. |
+| Prasyarat | FoodAnalysis milik user, status review, belum confirmed. |
+| Pascakondisi | Satu Meal beserta item dibuat dalam satu transaksi database; analisis berstatus `confirmed`; foto privat dihapus. |
+| Aturan Bisnis | 1–20 foods; tanggal tidak masa depan; setiap item wajib nama, serving size/unit, calories; makro optional namun tervalidasi; konfirmasi hanya sekali. |
+| Kebutuhan Data | Meal date/type/notes dan per-item: food name, serving size/unit, calories, protein_g, carbohydrates_g, fat_g. |
+| Pertimbangan Otorisasi dan Privasi | Policy/owner query; image response private/no-store; corrected values tetap owner-scoped. |
+| Backlog Terkait | RB-FOOD-002 |
+| Persyaratan Terkait | `FoodAnalysisConfirmationRequest`, DB transaction, MealService createWithItems. |
+| Kasus Uji Terkait | `FoodAnalysisFeatureTest.php`; `PhaseThreeApiTest.php`; `PhaseThreeAuthorizationTest.php` |
+| Bukti Implementasi | `FoodAnalysisController::show/confirm`; `FoodAnalysisService::confirm`; result view |
+| Asumsi dan Pertanyaan Terbuka | User bertanggung jawab memeriksa estimasi; aplikasi tidak mempunyai database referensi eksternal untuk validasi kebenaran nutrisi. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. HEALO memverifikasi owner dan menampilkan foto serta confidence.
 2. HEALO menampilkan setiap nilai dengan label: nama makanan, porsi, satuan, kalori, protein, karbohidrat, dan lemak.
@@ -247,12 +247,12 @@
 6. Dalam transaction, HEALO membuat Meal/MealItems bersumber AI estimate dan menyinkronkan summary.
 7. HEALO menghapus foto, menandai analysis confirmed, mencatat audit, dan membuka Meal.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — Makro kosong; HEALO menggunakan default nol sesuai service setelah validasi nullable.
 - A2 — Confidence rendah; flow tetap dapat dilanjutkan setelah review eksplisit.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — Draft sudah confirmed/bukan status review; HEALO menolak duplikasi.
 - E2 — Item/range invalid; HEALO kembali ke review dengan error berlabel.
@@ -260,29 +260,29 @@
 
 ## UC-FOOD-03 — Mengelola Draft Analisis Makanan
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-FOOD-03 |
-| Use Case Name | Mengelola Draft Analisis Makanan |
-| Goal | Melihat foto/draft privat dan membatalkan draft yang tidak ingin disimpan. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Private filesystem; scheduler untuk retention sebagai komponen internal. |
-| Stakeholders and Interests | User ingin kontrol draft; privacy ingin akses privat dan retensi terbatas. |
-| Trigger | User membuka draft/image atau memilih cancel/delete. |
-| Preconditions | Draft milik user; image tersedia untuk view. |
-| Postconditions | Draft tetap tersedia, atau file dan record dibatalkan/dihapus; cleanup dapat menghapus file expired. |
-| Business Rules | Recent review drafts dibatasi lima pada create page; private image memakai `Cache-Control: private, no-store`; cleanup berjalan harian 02:30. |
-| Data Requirements | Analysis ID/status/path/expiry dan file privat. |
-| Authorization and Privacy Considerations | Policy dan owner query sebelum stream/delete; direct public URL tidak digunakan. |
-| Related Backlog Items | RB-FOOD-003 |
-| Related Requirements | Private image route, cancel service, retention scheduler. |
-| Related Test Cases | `FoodAnalysisFeatureTest.php`; `PhaseThreeAuthorizationTest.php` |
-| Implementation Evidence | `FoodAnalysisController::create/image/destroy`; service cancel/cleanup; `routes/console.php` |
-| Assumptions and Open Questions | Retention production bergantung scheduler aktif. |
+| ID Use Case | UC-FOOD-03 |
+| Nama Use Case | Mengelola Draft Analisis Makanan |
+| Deskripsi dan Tujuan | Melihat foto serta draft privat, kemudian membatalkan draft yang tidak ingin disimpan. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Private filesystem; scheduler untuk retention sebagai komponen internal. |
+| Pemangku Kepentingan dan Kepentingannya | User ingin kontrol draft; privacy ingin akses privat dan retensi terbatas. |
+| Pemicu | User membuka draft/image atau memilih cancel/delete. |
+| Prasyarat | Draft milik user; image tersedia untuk view. |
+| Pascakondisi | Draft tetap tersedia, atau file dan record dibatalkan/dihapus; cleanup dapat menghapus file expired. |
+| Aturan Bisnis | Recent review drafts dibatasi lima pada create page; private image memakai `Cache-Control: private, no-store`; cleanup berjalan harian 02:30. |
+| Kebutuhan Data | Analysis ID/status/path/expiry dan file privat. |
+| Pertimbangan Otorisasi dan Privasi | Policy dan owner query sebelum stream/delete; direct public URL tidak digunakan. |
+| Backlog Terkait | RB-FOOD-003 |
+| Persyaratan Terkait | Private image route, cancel service, retention scheduler. |
+| Kasus Uji Terkait | `FoodAnalysisFeatureTest.php`; `PhaseThreeAuthorizationTest.php` |
+| Bukti Implementasi | `FoodAnalysisController::create/image/destroy`; service cancel/cleanup; `routes/console.php` |
+| Asumsi dan Pertanyaan Terbuka | Retention production bergantung scheduler aktif. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User membuka daftar draft atau detail draft.
 2. HEALO mengambil hanya analysis milik user.
@@ -291,41 +291,41 @@
 5. HEALO mencatat audit, menghapus file, dan menghapus record analysis.
 6. HEALO kembali ke halaman food analysis.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — User tidak membatalkan; draft tetap tersedia sampai confirm/cancel/expiry.
 - A2 — Scheduler menemukan foto expired; file dihapus dan path/expiry dikosongkan tanpa goal aktor baru.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — Image path kosong/file tidak ada; HEALO mengembalikan 404.
 - E2 — Draft bukan milik user; akses ditolak.
 
 ## UC-MENU-01 — Mencari dan Memfilter Menu Sehat
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-MENU-01 |
-| Use Case Name | Mencari dan Memfilter Menu Sehat |
-| Goal | Menemukan menu aktif sesuai kata kunci, meal type, diet, dan rentang kalori. |
-| Scope | HEALO Web dan API v1 |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Tidak ada. |
-| Stakeholders and Interests | User ingin katalog relevan; content owner ingin hanya menu aktif ditampilkan. |
-| Trigger | User membuka katalog atau mengirim filter. |
-| Preconditions | User terautentikasi; web email verified. |
-| Postconditions | Hasil terfilter/terpaginasikan tampil; tidak ada data berubah. |
-| Business Rules | Search max 100 karakter; meal/diet enum; kalori 0–5000 dan max ≥ min; vegetarian mencakup vegan menurut query service. |
-| Data Requirements | Query, meal type, diet preference, min/max calories; HealthyMenu aktif dan atribut nutrisi/bahan. |
-| Authorization and Privacy Considerations | Katalog bukan record kesehatan privat, tetapi endpoint tetap authenticated; filter tidak menerima user ID. |
-| Related Backlog Items | RB-MENU-001 |
-| Related Requirements | Controller validation dan `HealthyMenuService::search`. |
-| Related Test Cases | `NutritionDashboardAndMenuTest.php`; `PhaseThreeApiTest.php` |
-| Implementation Evidence | healthy menu web/API controllers; service/model/resource/seeder |
-| Assumptions and Open Questions | Proses authoring menu tidak tersedia di UI admin. |
+| ID Use Case | UC-MENU-01 |
+| Nama Use Case | Mencari dan Memfilter Menu Sehat |
+| Deskripsi dan Tujuan | Menemukan menu aktif berdasarkan kata kunci, jenis makan, preferensi diet, dan rentang kalori. |
+| Cakupan | HEALO Web dan API v1 |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Tidak ada. |
+| Pemangku Kepentingan dan Kepentingannya | User ingin katalog relevan; content owner ingin hanya menu aktif ditampilkan. |
+| Pemicu | User membuka katalog atau mengirim filter. |
+| Prasyarat | User terautentikasi; web email verified. |
+| Pascakondisi | Hasil terfilter/terpaginasikan tampil; tidak ada data berubah. |
+| Aturan Bisnis | Search max 100 karakter; meal/diet enum; kalori 0–5000 dan max ≥ min; vegetarian mencakup vegan menurut query service. |
+| Kebutuhan Data | Query, meal type, diet preference, min/max calories; HealthyMenu aktif dan atribut nutrisi/bahan. |
+| Pertimbangan Otorisasi dan Privasi | Katalog bukan record kesehatan privat, tetapi endpoint tetap authenticated; filter tidak menerima user ID. |
+| Backlog Terkait | RB-MENU-001 |
+| Persyaratan Terkait | Controller validation dan `HealthyMenuService::search`. |
+| Kasus Uji Terkait | `NutritionDashboardAndMenuTest.php`; `PhaseThreeApiTest.php` |
+| Bukti Implementasi | healthy menu web/API controllers; service/model/resource/seeder |
+| Asumsi dan Pertanyaan Terbuka | Proses authoring menu tidak tersedia di UI admin. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User membuka katalog.
 2. User memasukkan search/filter.
@@ -333,40 +333,40 @@
 4. Service mengambil hanya menu aktif yang cocok dan mengurutkannya.
 5. HEALO menampilkan halaman/resource paginated dengan informasi menu.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — Tanpa filter; semua menu aktif ditampilkan terurut.
 - A2 — Tidak ada hasil; empty state ditampilkan.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — Enum/rentang kalori invalid; validation error.
 
 ## UC-MENU-02 — Melihat Rekomendasi Menu Personal
 
-| Field | Specification |
+| Elemen | Spesifikasi |
 |---|---|
-| Use Case ID | UC-MENU-02 |
-| Use Case Name | Melihat Rekomendasi Menu Personal |
-| Goal | Melihat hingga tiga menu aktif yang mendekati target dan preferensi User. |
-| Scope | HEALO Web |
-| Level | User goal |
-| Primary Actor | User |
-| Supporting Actors / External Systems | Tidak ada AI/external provider; rekomendasi rule-based lokal. |
-| Stakeholders and Interests | User ingin relevansi; safety membutuhkan filter alergi dan tidak mengklaim suitability klinis. |
-| Trigger | User membuka nutrition dashboard atau healthy menu page. |
-| Preconditions | Login dan email verified; profil nutrisi/health profile meningkatkan personalisasi tetapi tidak wajib. |
-| Postconditions | Rekomendasi ditampilkan; tidak ada data menu/user berubah. |
-| Business Rules | Default target 2.000 bila profil tidak ada; desired share 30% meal atau 12% snack; range ±180 kalori; maksimal tiga; alergi dicocokkan case-insensitive terhadap teks ingredients. |
-| Data Requirements | Daily target, diet preference, meal type, allergies, menu calories/ingredients/active. |
-| Authorization and Privacy Considerations | Alergi didekripsi hanya untuk perhitungan server-side dan tidak dikirim ke provider eksternal. |
-| Related Backlog Items | RB-MENU-002 |
-| Related Requirements | `HealthyMenuService::recommendations`. |
-| Related Test Cases | Coverage render halaman pada `NutritionDashboardAndMenuTest.php`; assertion personalisasi khusus belum ada. |
-| Implementation Evidence | recommendation service; nutrition/menu controllers dan views |
-| Assumptions and Open Questions | **NEEDS VALIDATION**: pencocokan alergi berbasis substring bukan evaluasi keamanan makanan klinis; perlu disclaimer/review product. |
+| ID Use Case | UC-MENU-02 |
+| Nama Use Case | Melihat Rekomendasi Menu Personal |
+| Deskripsi dan Tujuan | Melihat hingga tiga menu aktif yang paling mendekati target kalori dan preferensi pengguna. |
+| Cakupan | HEALO Web |
+| Tingkat | Tujuan pengguna |
+| Aktor Utama | User |
+| Aktor Pendukung / Sistem Eksternal | Tidak ada AI/external provider; rekomendasi rule-based lokal. |
+| Pemangku Kepentingan dan Kepentingannya | User ingin relevansi; safety membutuhkan filter alergi dan tidak mengklaim suitability klinis. |
+| Pemicu | User membuka nutrition dashboard atau healthy menu page. |
+| Prasyarat | Login dan email verified; profil nutrisi/health profile meningkatkan personalisasi tetapi tidak wajib. |
+| Pascakondisi | Rekomendasi ditampilkan; tidak ada data menu/user berubah. |
+| Aturan Bisnis | Default target 2.000 bila profil tidak ada; desired share 30% meal atau 12% snack; range ±180 kalori; maksimal tiga; alergi dicocokkan case-insensitive terhadap teks ingredients. |
+| Kebutuhan Data | Daily target, diet preference, meal type, allergies, menu calories/ingredients/active. |
+| Pertimbangan Otorisasi dan Privasi | Alergi didekripsi hanya untuk perhitungan server-side dan tidak dikirim ke provider eksternal. |
+| Backlog Terkait | RB-MENU-002 |
+| Persyaratan Terkait | `HealthyMenuService::recommendations`. |
+| Kasus Uji Terkait | Coverage render halaman pada `NutritionDashboardAndMenuTest.php`; assertion personalisasi khusus belum ada. |
+| Bukti Implementasi | recommendation service; nutrition/menu controllers dan views |
+| Asumsi dan Pertanyaan Terbuka | **NEEDS VALIDATION**: pencocokan alergi berbasis substring bukan evaluasi keamanan makanan klinis; perlu disclaimer/review product. |
 
-### Main Success Scenario
+### Skenario Sukses Utama
 
 1. User membuka halaman yang memuat rekomendasi.
 2. HEALO membaca target kalori/diet preference milik user atau default.
@@ -375,12 +375,12 @@
 5. Service menolak menu yang ingredients-nya mengandung teks alergi.
 6. HEALO mengurutkan berdasarkan kedekatan kalori dan menampilkan hingga tiga menu.
 
-### Alternative Flows
+### Alur Alternatif
 
 - A1 — Profil tidak tersedia; HEALO memakai target default dan tanpa filter preferensi/allergies yang tidak ada.
 - A2 — Tidak ada rekomendasi aman/cocok; list rekomendasi kosong.
 
-### Exception Flows
+### Alur Pengecualian
 
 - E1 — Data ingredients tidak lengkap; sistem hanya dapat menerapkan pencocokan yang tersedia dan tidak boleh menjamin bebas alergen.
 

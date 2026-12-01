@@ -1,5 +1,7 @@
 # Pemetaan Product Backlog ke Use Case
 
+> **Referensi historis.** Baseline aktif menggunakan [pemetaan backlog as-built](../as-built/02-backlog-mapping/product-backlog-to-use-case-mapping.md) dan [katalog 43 use case](../as-built/02-backlog-mapping/use-case-catalog.md). ID `UC-01`–`UC-39` pada dokumen ini tidak digunakan sebagai ID canonical terbaru.
+
 ## Legenda
 
 - Prioritas: `Must` = fungsi inti/keamanan, `Should` = penting tetapi bukan prasyarat dasar, `Could` = peningkatan pengalaman.

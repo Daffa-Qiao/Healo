@@ -7,7 +7,7 @@
     <title>{{ config('app.name', 'HEALO') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans text-slate-900 antialiased">
+<body class="healo-guest font-sans text-slate-900 antialiased">
     <main class="grid min-h-screen bg-white lg:grid-cols-[0.9fr_1.1fr]">
         <section class="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-16">
             <div class="w-full max-w-md">
