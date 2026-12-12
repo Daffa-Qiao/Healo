@@ -6,16 +6,16 @@ skinparam classHeaderFontColor white
 skinparam shadowing false
 left to right direction
 package "Personal Health Records" {
-class User {
+class Pengguna {
   id: bigint
-  name: string
-  email: string
+  nama: string
+  surel: string
   email_verified_at: timestamp?
-  password: string
-  role: string
-  locale: string
-  avatar_path: string?
-  remember_token: string?
+  kata_sandi: string
+  peran: string
+  bahasa: string
+  jalur_foto_profil: string?
+  token_ingat: string?
   created_at: timestamp
   updated_at: timestamp
   deleted_at: timestamp?
@@ -31,48 +31,48 @@ class User {
   nutritionDailySummaries(): HasMany
   foodAnalyses(): HasMany
 }
-class HealthProfile {
+class ProfilKesehatan {
   id: bigint
-  user_id: bigint (unique, FK)
-  height_cm: decimal?
-  weight_kg: decimal?
-  birth_date: date?
-  gender: string?
-  activity_level: string?
-  health_goal: string?
-  health_conditions: text? (encrypted)
-  allergies: text? (encrypted)
+  pengguna_id: bigint (unique, FK)
+  tinggi_cm: decimal?
+  berat_kg: decimal?
+  tanggal_lahir: date?
+  jenis_kelamin: string?
+  tingkat_aktivitas: string?
+  tujuan_kesehatan: string?
+  kondisi_kesehatan: text? (encrypted)
+  alergi: text? (encrypted)
   consented_at: timestamp?
   created_at: timestamp
   updated_at: timestamp
   --
   user(): BelongsTo
 }
-class BmiRecord {
+class CatatanBMI {
   id: bigint
-  user_id: bigint (FK)
-  height_cm: decimal
-  weight_kg: decimal
-  bmi: decimal
-  category: string
+  pengguna_id: bigint (FK)
+  tinggi_cm: decimal
+  berat_kg: decimal
+  nilai_bmi: decimal
+  kategori: string
   measured_at: timestamp
   created_at: timestamp
   updated_at: timestamp
   --
   user(): BelongsTo
 }
-class HealthJournal {
+class JurnalKesehatan {
   id: bigint
-  user_id: bigint (FK)
-  title: string
-  journal_date: date
-  mood: string?
-  weight_kg: decimal?
-  systolic: smallint?
-  diastolic: smallint?
-  sleep_hours: decimal?
-  water_liters: decimal?
-  exercise_minutes: smallint?
+  pengguna_id: bigint (FK)
+  judul: string
+  tanggal_jurnal: date
+  suasana_hati: string?
+  berat_kg: decimal?
+  sistolik: smallint?
+  diastolik: smallint?
+  jam_tidur: decimal?
+  air_liter: decimal?
+  menit_olahraga: smallint?
   created_at: timestamp
   updated_at: timestamp
   deleted_at: timestamp?
@@ -82,26 +82,26 @@ class HealthJournal {
   entryContent(type): ?string
   symptomList(): list<string>
 }
-class HealthJournalEntry {
+class EntriJurnalKesehatan {
   id: bigint
-  health_journal_id: bigint (FK)
-  type: string
-  content: text (encrypted)
-  sort_order: smallint
+  jurnal_kesehatan_id: bigint (FK)
+  jenis: string
+  konten: text (encrypted)
+  urutan: smallint
   created_at: timestamp
   updated_at: timestamp
   --
   journal(): BelongsTo
 }
-class AuditLog {
+class LogAudit {
   id: bigint
-  actor_id: bigint? (FK)
-  action: string
-  subject_type: string?
-  subject_id: bigint?
-  safe_metadata: json?
-  ip_hash: string?
-  user_agent: string?
+  aktor_id: bigint? (FK)
+  aksi: string
+  jenis_subjek: string?
+  id_subjek: bigint?
+  metadata_aman: json?
+  hash_ip: string?
+  agen_pengguna: string?
   created_at: timestamp
   --
   actor(): BelongsTo
@@ -109,28 +109,28 @@ class AuditLog {
 }
 }
 package "Nutrition and Food" {
-class NutritionProfile {
+class ProfilNutrisi {
   id: bigint
-  user_id: bigint (unique, FK)
-  daily_calorie_target: smallint
-  activity_level: string
-  goal: string
-  diet_preference: string
-  food_preferences: text? (encrypted)
-  target_source: string
+  pengguna_id: bigint (unique, FK)
+  target_kalori_harian: smallint
+  tingkat_aktivitas: string
+  tujuan: string
+  preferensi_pola_makan: string
+  preferensi_makanan: text? (encrypted)
+  sumber_target: string
   calculated_at: timestamp?
   created_at: timestamp
   updated_at: timestamp
   --
   user(): BelongsTo
 }
-class Meal {
+class CatatanMakan {
   id: bigint
-  user_id: bigint (FK)
-  meal_date: date
-  meal_type: string
-  notes: text? (encrypted)
-  total_calories: decimal
+  pengguna_id: bigint (FK)
+  tanggal_makan: date
+  jenis_makan: string
+  catatan: text? (encrypted)
+  total_kalori: decimal
   created_at: timestamp
   updated_at: timestamp
   deleted_at: timestamp?
@@ -138,45 +138,45 @@ class Meal {
   user(): BelongsTo
   items(): HasMany
 }
-class MealItem {
+class ItemMakanan {
   id: bigint
-  meal_id: bigint (FK)
-  food_name: string
-  serving_size: decimal
-  serving_unit: string
-  calories: decimal
-  protein_g: decimal
-  carbohydrates_g: decimal
-  fat_g: decimal
-  source: string
-  confidence: decimal?
+  catatan_makan_id: bigint (FK)
+  nama_makanan: string
+  ukuran_porsi: decimal
+  satuan_porsi: string
+  kalori: decimal
+  protein_gram: decimal
+  karbohidrat_gram: decimal
+  lemak_gram: decimal
+  sumber: string
+  tingkat_keyakinan: decimal?
   created_at: timestamp
   updated_at: timestamp
   --
   meal(): BelongsTo
 }
-class NutritionDailySummary {
+class RingkasanNutrisiHarian {
   id: bigint
-  user_id: bigint (FK)
-  summary_date: date
-  calorie_target: smallint
-  calories_consumed: decimal
-  calories_remaining: decimal
-  meals_logged: smallint
+  pengguna_id: bigint (FK)
+  tanggal_ringkasan: date
+  target_kalori: smallint
+  kalori_dikonsumsi: decimal
+  sisa_kalori: decimal
+  jumlah_catatan_makan: smallint
   created_at: timestamp
   updated_at: timestamp
   --
   user(): BelongsTo
 }
-class FoodAnalysis {
+class AnalisisMakanan {
   id: bigint
-  user_id: bigint (FK)
-  image_path: text? (encrypted)
+  pengguna_id: bigint (FK)
+  jalur_gambar: text? (encrypted)
   status: string
-  result: text? (encrypted)
-  confidence: decimal?
-  provider: string?
-  failure_code: text? (encrypted)
+  hasil: text? (encrypted)
+  tingkat_keyakinan: decimal?
+  penyedia: string?
+  kode_kegagalan: text? (encrypted)
   analyzed_at: timestamp?
   confirmed_at: timestamp?
   expires_at: timestamp?
@@ -185,39 +185,42 @@ class FoodAnalysis {
   --
   user(): BelongsTo
 }
-class HealthyMenu {
+class MenuSehat {
   id: bigint
-  name: string
-  slug: string (unique)
-  meal_type: string
-  diet_preference: string
-  calories: decimal
-  protein_g: decimal
-  carbohydrates_g: decimal
-  fat_g: decimal
-  ingredients: json
-  preparation: text
-  source: string
-  attribution: string?
-  active: boolean
+  nama: string
+  segmen_url: string (unique)
+  jenis_makan: string
+  preferensi_pola_makan: string
+  kalori: decimal
+  protein_gram: decimal
+  karbohidrat_gram: decimal
+  lemak_gram: decimal
+  bahan: json
+  cara_pembuatan: text
+  sumber: string
+  atribusi: string?
+  aktif: bool
   created_at: timestamp
   updated_at: timestamp
   --
   # casts(): array
 }
 }
-User "1" -- "0..1" HealthProfile
-User "1" -- "0..*" BmiRecord
-User "1" -- "0..*" HealthJournal
-User "1" -- "0..*" AuditLog
-User "1" -- "0..1" NutritionProfile
-User "1" -- "0..*" Meal
-User "1" -- "0..*" NutritionDailySummary
-User "1" -- "0..*" FoodAnalysis
-HealthJournal "1" *-- "0..*" HealthJournalEntry
-Meal "1" *-- "0..*" MealItem
-note bottom of HealthyMenu : Katalog sistem; tanpa foreign key ke User.
-note bottom of AuditLog : actor_id nullable; subject memakai relasi polymorphic.
-note "Controller actions aktual:
-ProfileController: edit, update, destroy; HealthProfileController: edit, update; BmiRecordController: index, store, show, destroy; HealthJournalController: index, create, store, show, edit, update, destroy; HealthJournalEntryController: store, update, destroy; NutritionProfileController: edit, update; MealController: index, create, store, show, edit, update, destroy; MealItemController: store, update, destroy; NutritionSummaryController: today, weekly; FoodAnalysisController: create, store, show, image, confirm, destroy; HealthyMenuController: index; LocaleController: update; AdminDashboardController: __invoke." as ControllerActions
+Pengguna "1" -- "0..1" ProfilKesehatan
+Pengguna "1" -- "0..*" CatatanBMI
+Pengguna "1" -- "0..*" JurnalKesehatan
+Pengguna "1" -- "0..*" LogAudit
+Pengguna "1" -- "0..1" ProfilNutrisi
+Pengguna "1" -- "0..*" CatatanMakan
+Pengguna "1" -- "0..*" RingkasanNutrisiHarian
+Pengguna "1" -- "0..*" AnalisisMakanan
+JurnalKesehatan "1" *-- "0..*" EntriJurnalKesehatan
+CatatanMakan "1" *-- "0..*" ItemMakanan
+note bottom of MenuSehat : Katalog sistem; tanpa FK ke Pengguna.
+note bottom of LogAudit : aktor_id boleh kosong; subjek memakai relasi polimorfik.
+note bottom of Pengguna
+Aksi pengendali saat ini:
+ProfileController: edit, update, destroy; HealthProfileController: edit, update; BmiRecordController: index, store, show, destroy; HealthJournalController: index, create, store, show, edit, update, destroy; HealthJournalEntryController: store, update, destroy; NutritionProfileController: edit, update; MealController: index, create, store, show, edit, update, destroy; MealItemController: store, update, destroy; NutritionSummaryController: today, weekly; FoodAnalysisController: create, store, show, image, confirm, destroy; HealthyMenuController: index; LocaleController: update; AdminDashboardController: __invoke.
+end note
 @enduml
+

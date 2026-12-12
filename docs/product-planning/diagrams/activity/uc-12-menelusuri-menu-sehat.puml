@@ -1,0 +1,19 @@
+@startuml
+title UC-12 - Menelusuri Menu Sehat
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Masukkan kata kunci atau filter menu;
+|#ECFDF5|Sistem HEALO|
+:Validasi parameter pencarian;
+|#FFF7E6|Database|
+:Cari HealthyMenu aktif;
+|#ECFDF5|Sistem HEALO|
+if (Menu ditemukan?) then (Ya)
+  :Tampilkan daftar dan detail menu;
+else (Tidak)
+  :Tampilkan hasil kosong;
+endif
+stop
+@enduml
+

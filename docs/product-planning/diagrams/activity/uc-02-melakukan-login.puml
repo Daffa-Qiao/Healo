@@ -1,0 +1,19 @@
+@startuml
+title UC-02 - Melakukan Login
+skinparam shadowing false
+|#E8F4FF|User / Admin|
+start
+:Masukkan email dan kata sandi;
+|#ECFDF5|Sistem HEALO|
+:Validasi kredensial dan status akun;
+if (Login valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Ambil User dan role;
+  |#ECFDF5|Sistem HEALO|
+  :Buat sesi dan tampilkan akses sesuai role;
+else (Tidak)
+  :Tampilkan pesan login gagal;
+endif
+stop
+@enduml
+

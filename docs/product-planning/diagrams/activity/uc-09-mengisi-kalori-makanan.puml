@@ -1,0 +1,32 @@
+@startuml
+title UC-09 - Mengisi Kalori Makanan
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Unggah foto makanan (wajib);
+|#ECFDF5|Sistem HEALO|
+:Validasi foto dan buat analisis;
+if (Foto valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Simpan FoodAnalysis draft dan hasil;
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan estimasi nutrisi untuk ditinjau;
+  |#E8F4FF|User|
+  :Periksa dan koreksi hasil;
+  :Pilih konfirmasi UC-10 atau batalkan;
+  if (Batalkan?) then (Ya)
+    |#FFF7E6|Database|
+    :Hapus FoodAnalysis draft dan foto;
+  else (Tidak)
+  endif
+else (Tidak)
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan kesalahan unggah atau analisis;
+endif
+note bottom
+  Unggah foto termasuk UC-09 melalui <<include>>.
+  Meal dan MealItem belum dibuat pada tahap ini.
+end note
+stop
+@enduml
+

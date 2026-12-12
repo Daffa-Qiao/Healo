@@ -1,0 +1,27 @@
+@startuml
+title UC-10 - Mengonfirmasi Hasil
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Buka draft UC-09 dan tinjau hasil;
+:Koreksi data, lalu pilih jenis dan tanggal makan;
+:Konfirmasi hasil;
+|#ECFDF5|Sistem HEALO|
+:Validasi draft, data, dan kepemilikan User;
+if (Semua data valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Buat Meal dan MealItem;
+  :Perbarui NutritionDailySummary;
+  :Tandai FoodAnalysis terkonfirmasi;
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan catatan tersimpan;
+else (Tidak)
+  :Minta User memperbaiki data;
+endif
+note bottom
+  Use case ini memperluas UC-09 (<<extend>>)
+  ketika User memilih konfirmasi setelah review.
+end note
+stop
+@enduml
+

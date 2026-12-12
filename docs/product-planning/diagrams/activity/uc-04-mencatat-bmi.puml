@@ -1,0 +1,19 @@
+@startuml
+title UC-04 - Mencatat BMI
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Masukkan tinggi dan berat badan;
+|#ECFDF5|Sistem HEALO|
+:Validasi pengukuran dan hitung BMI serta kategori;
+if (Nilai valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Simpan BmiRecord;
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan hasil BMI;
+else (Tidak)
+  :Tampilkan kesalahan input;
+endif
+stop
+@enduml
+

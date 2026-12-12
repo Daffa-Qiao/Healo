@@ -1,0 +1,17 @@
+@startuml
+title UC-08 - Melihat Ringkasan Nutrisi
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Pilih hari atau periode ringkasan;
+|#FFF7E6|Database|
+:Ambil Meal dan NutritionDailySummary milik User;
+|#ECFDF5|Sistem HEALO|
+:Hitung atau perbarui ringkasan;
+|#FFF7E6|Database|
+:Simpan NutritionDailySummary;
+|#ECFDF5|Sistem HEALO|
+:Tampilkan target, konsumsi, sisa kalori, dan jumlah meal;
+stop
+@enduml
+

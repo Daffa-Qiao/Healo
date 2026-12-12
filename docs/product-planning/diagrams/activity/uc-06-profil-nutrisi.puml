@@ -1,0 +1,19 @@
+@startuml
+title UC-06 - Mengatur Profil Nutrisi
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Masukkan target kalori, aktivitas, tujuan, dan preferensi;
+|#ECFDF5|Sistem HEALO|
+:Validasi data nutrisi;
+if (Data valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Simpan NutritionProfile milik User;
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan profil tersimpan;
+else (Tidak)
+  :Tampilkan kesalahan validasi;
+endif
+stop
+@enduml
+

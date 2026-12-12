@@ -1,0 +1,28 @@
+@startuml
+title UC-05 - Mengelola Jurnal Kesehatan
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Buka jurnal dan pilih buat, ubah, lihat, atau hapus;
+if (Buat atau ubah?) then (Ya)
+  :Isi judul, tanggal, metrik, dan entri;
+  |#ECFDF5|Sistem HEALO|
+  :Validasi jurnal dan entri;
+  if (Valid?) then (Ya)
+    |#FFF7E6|Database|
+    :Simpan HealthJournal dan HealthJournalEntry;
+  else (Tidak)
+    |#ECFDF5|Sistem HEALO|
+    :Tampilkan kesalahan;
+  endif
+else (Lihat atau hapus)
+  |#FFF7E6|Database|
+  :Ambil jurnal milik User;
+  |#E8F4FF|User|
+  :Lihat jurnal atau minta penghapusan;
+  |#FFF7E6|Database|
+  :Hapus HealthJournal jika diminta;
+endif
+stop
+@enduml
+

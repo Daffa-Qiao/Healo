@@ -1,0 +1,19 @@
+@startuml
+title UC-01 - Mendaftar Akun
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Buka pendaftaran dan isi data akun;
+|#ECFDF5|Sistem HEALO|
+:Validasi data dan keunikan email;
+if (Data valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Buat User;
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan pendaftaran berhasil;
+else (Tidak)
+  :Tampilkan kesalahan formulir;
+endif
+stop
+@enduml
+

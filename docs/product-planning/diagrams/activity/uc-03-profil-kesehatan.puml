@@ -1,0 +1,19 @@
+@startuml
+title UC-03 - Mengelola Profil Kesehatan
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Buka dan isi atau ubah profil kesehatan;
+|#ECFDF5|Sistem HEALO|
+:Validasi data profil;
+if (Data valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Simpan HealthProfile milik User;
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan profil tersimpan;
+else (Tidak)
+  :Tampilkan kesalahan validasi;
+endif
+stop
+@enduml
+

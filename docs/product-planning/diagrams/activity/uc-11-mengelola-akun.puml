@@ -1,0 +1,25 @@
+@startuml
+title UC-11 - Mengelola Akun
+skinparam shadowing false
+|#E8F4FF|User|
+start
+:Buka pengaturan akun;
+if (Ubah akun atau hapus akun?) then (Ubah)
+  :Ubah data akun;
+  |#ECFDF5|Sistem HEALO|
+  :Validasi perubahan;
+  if (Valid?) then (Ya)
+    |#FFF7E6|Database|
+    :Perbarui User;
+  else (Tidak)
+    |#ECFDF5|Sistem HEALO|
+    :Tampilkan kesalahan;
+  endif
+else (Hapus)
+  :Konfirmasi penghapusan akun;
+  |#FFF7E6|Database|
+  :Hapus akun User;
+endif
+stop
+@enduml
+

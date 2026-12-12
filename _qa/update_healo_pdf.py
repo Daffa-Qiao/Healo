@@ -186,6 +186,34 @@ def uc10_page():
     return make_pdf_page(story)
 
 
+def upload_photo_description_page():
+    s = styles()
+    story = [Paragraph("Deskripsi Use Case Include - Mengunggah Foto Makanan", s["case_title"])]
+    story.append(description_table([
+        ("Tujuan", "Menerima foto makanan secara privat sebagai masukan untuk analisis pada UC-09."),
+        ("Aktor", "User, melalui UC-09."),
+        ("Precondition", "UC-09 sedang berjalan dan User telah memilih foto makanan."),
+        ("Trigger", "UC-09 menyertakan proses upload setelah User memilih foto."),
+        ("Postcondition sukses", "Foto tervalidasi, tersimpan pada storage privat, dan referensinya tersedia untuk analisis UC-09."),
+        ("Postcondition gagal", "Foto tidak diteruskan ke provider dan tidak menghasilkan draft analisis."),
+    ]))
+    story += [Paragraph("Main success scenario:", s["section"])]
+    story += numbered([
+        "User memilih atau mengambil foto makanan.",
+        "Sistem memeriksa format, ukuran, dan integritas file.",
+        "Sistem menyimpan foto di storage privat yang terkait dengan User aktif.",
+        "Sistem meneruskan referensi foto privat ke UC-09 untuk dianalisis.",
+    ])
+    story += alternatives([
+        "File tidak didukung, terlalu besar, atau rusak: sistem menolak upload dan menampilkan pesan validasi.",
+        "Penyimpanan gagal: sistem tidak memulai analisis dan menampilkan pesan aman.",
+        "Batas upload tercapai: sistem menolak permintaan sementara.",
+    ])
+    story.append(Spacer(1, 8))
+    story.append(Paragraph("Upload foto adalah proses wajib di dalam UC-09, bukan use case mandiri bernomor. Foto tidak mempunyai URL publik.", s["body"]))
+    return make_pdf_page(story)
+
+
 def uc13_page():
     s = styles()
     story = [Paragraph("UC-13 - Mengelola master data menu sehat", s["case_title"])]

@@ -1,0 +1,20 @@
+@startuml
+title UC-13 - Mengelola Master Data Menu Sehat
+skinparam shadowing false
+|#FFEFD5|Admin|
+start
+:Pilih tambah, ubah, atau aktifkan/nonaktifkan menu;
+:Masukkan data menu;
+|#ECFDF5|Sistem HEALO|
+:Validasi sesi Admin dan data menu;
+if (Admin dan data valid?) then (Ya)
+  |#FFF7E6|Database|
+  :Simpan HealthyMenu;
+  |#ECFDF5|Sistem HEALO|
+  :Tampilkan perubahan tersimpan;
+else (Tidak)
+  :Tolak akses atau tampilkan kesalahan;
+endif
+stop
+@enduml
+
