@@ -1,0 +1,44 @@
+[
+    {
+        "id": "jrn_01",
+        "pengguna_id": "usr_daffa",
+        "tanggal": "2026-11-29",
+        "judul": "Pemulihan Akhir Pekan",
+        "suasana_hati": "Baik",
+        "tekanan_darah": "116\/76",
+        "jam_tidur": 8,
+        "air_liter": 2,
+        "olahraga_menit": 45,
+        "catatan": "Jalan sore 45 menit, kondisi tubuh bugar dan hidrasi terpenuhi.",
+        "entri_tambahan": [
+            {
+                "jenis": "Catatan",
+                "keterangan": "Tidak ada kelelahan otot setelah jalan sore."
+            }
+        ],
+        "deleted_at": null
+    },
+    {
+        "id": "jrn_02",
+        "pengguna_id": "usr_daffa",
+        "tanggal": "2026-12-13",
+        "judul": "Evaluasi Energi Pagi & Hidrasi",
+        "suasana_hati": "Tenang",
+        "tekanan_darah": "118\/78",
+        "jam_tidur": 7.5,
+        "air_liter": 1.8,
+        "olahraga_menit": 30,
+        "catatan": "Tidur cukup nyenyak, jalan santai 30 menit di pagi hari, dan asupan air terjaga dengan baik.",
+        "entri_tambahan": [
+            {
+                "jenis": "Catatan",
+                "keterangan": "Tidak ada keluhan alergi hari ini."
+            },
+            {
+                "jenis": "Suplemen",
+                "keterangan": "Vitamin D3 1000 IU setelah sarapan."
+            }
+        ],
+        "deleted_at": null
+    }
+]

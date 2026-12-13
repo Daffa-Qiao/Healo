@@ -1,0 +1,29 @@
+[
+    {
+        "id": "bmi_01",
+        "pengguna_id": "usr_daffa",
+        "tinggi_cm": 174,
+        "berat_kg": 69.2,
+        "nilai_bmi": 22.9,
+        "kategori": "Normal",
+        "waktu_ukur": "2026-11-01 07:30"
+    },
+    {
+        "id": "bmi_02",
+        "pengguna_id": "usr_daffa",
+        "tinggi_cm": 174,
+        "berat_kg": 68.5,
+        "nilai_bmi": 22.6,
+        "kategori": "Normal",
+        "waktu_ukur": "2026-11-15 07:30"
+    },
+    {
+        "id": "bmi_03",
+        "pengguna_id": "usr_daffa",
+        "tinggi_cm": 174,
+        "berat_kg": 68,
+        "nilai_bmi": 22.4,
+        "kategori": "Normal",
+        "waktu_ukur": "2026-11-30 07:30"
+    }
+]

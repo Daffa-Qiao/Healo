@@ -1,0 +1,17 @@
+[
+    {
+        "id": "pk_daffa",
+        "pengguna_id": "usr_daffa",
+        "tinggi_cm": 174,
+        "berat_kg": 68,
+        "tanggal_lahir": "2002-05-14",
+        "gender": "Laki-laki",
+        "tingkat_aktivitas": "Aktif sedang (3-5x\/minggu)",
+        "faktor_aktivitas": 1.55,
+        "tujuan_kesehatan": "Menjaga berat ideal",
+        "kondisi_kesehatan": "Tidak ada riwayat penyakit kronis.",
+        "alergi": "Alergi kacang tanah ringan.",
+        "consented_at": "2026-11-01 08:05:00",
+        "updated_at": "2026-11-30 07:30:00"
+    }
+]

@@ -1,0 +1,17 @@
+[
+    {
+        "id": "pn_daffa",
+        "pengguna_id": "usr_daffa",
+        "tujuan_nutrisi": "Pemeliharaan Berat Badan",
+        "tingkat_aktivitas": "Aktif Sedang",
+        "preferensi_diet": "Gizi Seimbang",
+        "target_kalori": 2000,
+        "target_protein": 75,
+        "target_karbo": 250,
+        "target_lemak": 65,
+        "target_hidrasi_liter": 2,
+        "pantangan": "Hindari makanan mengandung kacang tanah; prioritaskan protein tanpa lemak.",
+        "sumber_kalkulasi": "KALKULASI OTOMATIS",
+        "updated_at": "2026-12-13 19:49:37"
+    }
+]

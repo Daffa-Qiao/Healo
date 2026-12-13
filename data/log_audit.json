@@ -1,0 +1,11 @@
+[
+    {
+        "id": "aud_9e5a3107b7",
+        "aktor_id": "usr_daffa",
+        "aksi": "UPDATE_AKUN",
+        "jenis_subjek": "Pengguna",
+        "id_subjek": "usr_daffa",
+        "metadata_aman": [],
+        "created_at": "2026-12-13 19:50:26"
+    }
+]
