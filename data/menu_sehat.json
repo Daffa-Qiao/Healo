@@ -1,0 +1,109 @@
+[
+    {
+        "id": "mn_01",
+        "segmen_url": "salmon-panggang-brokoli",
+        "nama_menu": "Salmon Panggang & Brokoli",
+        "waktu_makan": "Makan Malam",
+        "preferensi": "Gizi Seimbang",
+        "bebas_kacang": true,
+        "kalori": 480,
+        "protein": 36,
+        "karbo": 28,
+        "lemak": 22,
+        "deskripsi": "Fillet salmon panggang herb dengan brokoli kukus dan kentang panggang.",
+        "bahan": [
+            "150g fillet salmon segar",
+            "100g brokoli kukus",
+            "100g kentang panggang",
+            "1 sdt minyak zaitun",
+            "Lada hitam & lemon"
+        ],
+        "langkah": [
+            "Bumbui salmon dengan lemon dan lada hitam.",
+            "Panggang salmon dan kentang pada suhu 190°C selama 15 menit.",
+            "Sajikan bersama brokoli kukus hangat."
+        ],
+        "sumber_referensi": "Kurasi Gizi HEALO",
+        "status_aktif": true
+    },
+    {
+        "id": "mn_02",
+        "segmen_url": "dada-ayam-panggang-quinoa",
+        "nama_menu": "Dada Ayam Panggang & Quinoa",
+        "waktu_makan": "Makan Siang",
+        "preferensi": "Tinggi Protein",
+        "bebas_kacang": true,
+        "kalori": 520,
+        "protein": 42,
+        "karbo": 52,
+        "lemak": 12,
+        "deskripsi": "Dada ayam tanpa kulit dipanggang rempah dengan quinoa pulen dan tomat ceri.",
+        "bahan": [
+            "160g dada ayam fillet",
+            "80g quinoa matang",
+            "6 buah tomat ceri",
+            "1 sdt bawang putih bubuk",
+            "Daun selada segar"
+        ],
+        "langkah": [
+            "Marinasi dada ayam dengan bawang putih dan sedikit garam.",
+            "Panggang di teflon anti lengket hingga matang merata.",
+            "Sajikan di atas quinoa hangat dan tomat ceri."
+        ],
+        "sumber_referensi": "Kurasi Gizi HEALO",
+        "status_aktif": true
+    },
+    {
+        "id": "mn_03",
+        "segmen_url": "overnight-oats-berry-chia",
+        "nama_menu": "Overnight Oats Berry & Chia",
+        "waktu_makan": "Sarapan",
+        "preferensi": "Gizi Seimbang",
+        "bebas_kacang": true,
+        "kalori": 340,
+        "protein": 14,
+        "karbo": 54,
+        "lemak": 7,
+        "deskripsi": "Rolled oats direndam susu rendah lemak dengan potongan stroberi dan biji chia.",
+        "bahan": [
+            "50g rolled oats",
+            "150ml susu rendah lemak",
+            "1 sdm biji chia",
+            "5 buah stroberi segar",
+            "1 sdt madu murni"
+        ],
+        "langkah": [
+            "Campur oats, susu, dan biji chia dalam wadah tertutup.",
+            "Simpan di kulkas semalaman minimal 6 jam.",
+            "Tambahkan irisan stroberi dan madu sebelum disajikan."
+        ],
+        "sumber_referensi": "Kurasi Gizi HEALO",
+        "status_aktif": true
+    },
+    {
+        "id": "mn_04",
+        "segmen_url": "ayam-teriyaki-nasi-merah",
+        "nama_menu": "Nasi Merah Ayam Teriyaki",
+        "waktu_makan": "Makan Siang",
+        "preferensi": "Gizi Seimbang",
+        "bebas_kacang": true,
+        "kalori": 510,
+        "protein": 35,
+        "karbo": 60,
+        "lemak": 13,
+        "deskripsi": "Tumis ayam saus teriyaki rendah gula dengan nasi merah dan buncis rebus.",
+        "bahan": [
+            "140g daging ayam tanpa kulit",
+            "120g nasi merah matang",
+            "70g buncis rebus",
+            "1 sdm saus teriyaki rendah sodium"
+        ],
+        "langkah": [
+            "Tumis potongan ayam hingga berubah warna.",
+            "Masukkan saus teriyaki dan masak hingga meresap.",
+            "Sajikan dengan nasi merah dan buncis."
+        ],
+        "sumber_referensi": "Kurasi Gizi HEALO",
+        "status_aktif": false
+    }
+]

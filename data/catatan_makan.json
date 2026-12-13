@@ -1,0 +1,71 @@
+[
+    {
+        "id": "meal_01",
+        "pengguna_id": "usr_daffa",
+        "tanggal": "2026-12-13",
+        "waktu_makan": "Sarapan",
+        "jam": "07:30",
+        "sumber": "Manual",
+        "items": [
+            {
+                "nama": "Oatmeal Pisang & Telur",
+                "porsi": 1,
+                "satuan": "Mangkuk",
+                "kalori": 380,
+                "protein": 18,
+                "karbo": 52,
+                "lemak": 10
+            }
+        ],
+        "total_kalori": 380,
+        "total_protein": 18,
+        "total_karbo": 52,
+        "total_lemak": 10
+    },
+    {
+        "id": "meal_02",
+        "pengguna_id": "usr_daffa",
+        "tanggal": "2026-12-13",
+        "waktu_makan": "Makan Siang",
+        "jam": "12:30",
+        "sumber": "AI Dikonfirmasi",
+        "items": [
+            {
+                "nama": "Nasi Ayam Sayur",
+                "porsi": 1,
+                "satuan": "Porsi",
+                "kalori": 540,
+                "protein": 32,
+                "karbo": 64,
+                "lemak": 14
+            }
+        ],
+        "total_kalori": 540,
+        "total_protein": 32,
+        "total_karbo": 64,
+        "total_lemak": 14
+    },
+    {
+        "id": "meal_03",
+        "pengguna_id": "usr_daffa",
+        "tanggal": "2026-12-13",
+        "waktu_makan": "Makan Malam",
+        "jam": "18:30",
+        "sumber": "Manual",
+        "items": [
+            {
+                "nama": "Salmon Panggang & Kentang",
+                "porsi": 1,
+                "satuan": "Porsi",
+                "kalori": 500,
+                "protein": 34,
+                "karbo": 45,
+                "lemak": 18
+            }
+        ],
+        "total_kalori": 500,
+        "total_protein": 34,
+        "total_karbo": 45,
+        "total_lemak": 18
+    }
+]

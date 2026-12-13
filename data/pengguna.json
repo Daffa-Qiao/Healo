@@ -1,0 +1,24 @@
+[
+    {
+        "id": "usr_daffa",
+        "nama": "Daffa Reivan Fathur Rahman",
+        "email": "user@healo.id",
+        "password_hash": "$2y$10$gZN0ZV\/xB47kRAm\/9JEBZ.mRmeSeZjuCM6rU.u9vhytdfSwBp4m8a",
+        "peran": "User",
+        "bahasa": "en",
+        "email_verified_at": "2026-11-01 08:00:00",
+        "deleted_at": null,
+        "created_at": "2026-11-01 08:00:00"
+    },
+    {
+        "id": "usr_admin",
+        "nama": "Admin Operasional HEALO",
+        "email": "admin@healo.id",
+        "password_hash": "$2y$10$1LmX5XMpLsZ2WCGzYh8IOeKhq0FS6KO13rnyESg46v4SOV..3O2Ty",
+        "peran": "Admin",
+        "bahasa": "id",
+        "email_verified_at": "2026-11-01 07:00:00",
+        "deleted_at": null,
+        "created_at": "2026-11-01 07:00:00"
+    }
+]
