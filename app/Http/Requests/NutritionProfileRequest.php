@@ -37,7 +37,11 @@ class NutritionProfileRequest extends FormRequest
             'diet_preference' => ['required', Rule::enum(DietPreference::class)],
             'food_preferences' => ['array', 'max:20'],
             'food_preferences.*' => ['string', 'max:120', 'distinct:ignore_case'],
-            'daily_calorie_target' => ['nullable', 'integer', 'between:1200,4500'],
+            'daily_calorie_target' => [
+                'nullable',
+                'integer',
+                'between:'.config('nutrition.calorie_target.minimum', 1200).','.config('nutrition.calorie_target.maximum', 4500),
+            ],
             'recalculate' => ['sometimes', 'boolean'],
         ];
     }

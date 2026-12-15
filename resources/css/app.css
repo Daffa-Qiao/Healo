@@ -142,3 +142,209 @@
     .healo-public #home .hero-visual { min-height: 330px; }
     .healo-public #home .hero-visual::before { inset: 8% 3% 4% 8%; }
 }
+
+/* Calm wellness system: shared by the public site, member workspace, and forms. */
+:root {
+    color-scheme: light;
+    --healo-paper: #f4f6f1;
+    --healo-surface: #ffffff;
+    --healo-ink: #20372e;
+    --healo-muted: #718078;
+    --healo-line: #e2e9e2;
+    --healo-green: #287253;
+    --healo-green-dark: #1f5d43;
+    --healo-mint: #eaf4eb;
+    --healo-citrus: #d6ed9d;
+}
+
+body { color: var(--healo-ink); }
+.healo-card {
+    border-color: var(--healo-line);
+    border-radius: 18px;
+    background: var(--healo-surface);
+    box-shadow: 0 5px 20px rgb(32 55 46 / 4%);
+}
+.healo-button-primary {
+    min-height: 44px;
+    border: 1px solid var(--healo-green);
+    border-radius: 999px;
+    background: var(--healo-green);
+    padding: .7rem 1.2rem;
+    box-shadow: 0 5px 14px rgb(40 114 83 / 12%);
+}
+.healo-button-primary:hover { border-color: var(--healo-green-dark); background: var(--healo-green-dark); }
+.healo-button-secondary { min-height: 44px; border-radius: 999px; }
+.healo-kicker { color: #a26743; letter-spacing: .13em; }
+
+/* Authenticated shell */
+.healo-app { background: var(--healo-paper); color: var(--healo-ink); }
+.healo-app > div { background: var(--healo-paper); }
+.healo-app aside {
+    border-color: var(--healo-line);
+    background: #fbfcf9;
+}
+.healo-app aside > p { margin-top: .15rem; color: #849087; }
+.healo-app aside nav { margin-top: 2rem; }
+.healo-app aside nav a {
+    min-height: 46px;
+    margin-block: 3px;
+    border: 0;
+    border-radius: 12px;
+    padding-inline: 13px;
+    color: #617168;
+}
+.healo-app aside nav a:hover { color: var(--healo-green-dark); background: #f0f5ee; }
+.healo-app aside nav a.border-emerald-600 {
+    color: var(--healo-green-dark);
+    background: var(--healo-mint);
+}
+.healo-app aside > div:last-child { border-color: var(--healo-line); }
+.healo-app header {
+    min-height: 70px;
+    border-color: var(--healo-line);
+    background: rgb(255 255 255 / 90%);
+    backdrop-filter: blur(14px);
+}
+.healo-app header button:hover { background: #f1f5ef; }
+.healo-app header .size-9 { background: var(--healo-mint); color: var(--healo-green-dark); }
+.healo-app main { padding-top: 30px; }
+.healo-app main > div { max-width: 1240px; }
+.healo-app main h1 { font-size: 1.3rem; line-height: 1.35; }
+.healo-app main h2 { color: var(--healo-ink); }
+.healo-app main article,
+.healo-app main section > a,
+.healo-app main form > div { border-radius: 18px; }
+.healo-app main .healo-card { background: #fff; }
+.healo-app main input,
+.healo-app main select,
+.healo-app main textarea {
+    min-height: 44px;
+    border-color: #dce5dc;
+    border-radius: 11px;
+    background: #fff;
+}
+.healo-app main textarea { min-height: 104px; }
+.healo-app main input:focus,
+.healo-app main select:focus,
+.healo-app main textarea:focus { border-color: var(--healo-green); --tw-ring-color: rgb(40 114 83 / 18%); }
+.healo-app main input[type="checkbox"],
+.healo-app main input[type="radio"] { min-height: 1rem; border-radius: 5px; }
+.healo-app main a[class*="rounded-xl"],
+.healo-app main button[class*="rounded-xl"] { border-radius: 12px; }
+.healo-app main .bg-slate-950,
+.healo-app main [class*="bg-gradient-to-r from-[#08744F]"],
+.healo-app main [class*="bg-gradient-to-r from-[#08744F]"] {
+    background-color: #285d49;
+}
+.healo-app main .healo-dashboard-banner {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 22px;
+    background: linear-gradient(110deg, #285d49 0%, #34765a 68%, #56815b 100%);
+    padding: clamp(24px, 4vw, 38px);
+}
+.healo-dashboard-banner::after {
+    position: absolute;
+    top: -82px;
+    right: 8%;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgb(255 255 255 / 13%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgb(255 255 255 / 4%), 0 0 0 58px rgb(255 255 255 / 3%);
+    content: "";
+    pointer-events: none;
+}
+.healo-dashboard-banner > *:not(.absolute) { position: relative; z-index: 1; }
+.healo-app main .healo-dashboard-banner h2 { color: #fff; }
+.healo-app main .healo-insight-panel {
+    border: 0;
+    background: linear-gradient(110deg, #285d49 0%, #34765a 68%, #56815b 100%);
+    color: #fff;
+}
+.healo-app main .healo-insight-panel h2 { color: #fff; }
+.healo-dashboard-stat { border-top: 0; padding: 21px; }
+.healo-app .mobile-nav { border-color: var(--healo-line); border-radius: 18px; background: rgb(255 255 255 / 96%); }
+.healo-app main table thead { color: #68776e; background: #f4f7f3; }
+.healo-app main table tbody tr:hover { background: #f8faf7; }
+.healo-app [role="status"] { border-radius: 14px; }
+
+/* Public landing page */
+.healo-public { background: var(--healo-paper); }
+.healo-public header { background: rgb(250 252 248 / 94%); }
+.healo-public header nav a { color: #617168; }
+.healo-public #home {
+    overflow: hidden;
+    background: linear-gradient(120deg, #f4f6f1 0%, #eff5ec 55%, #e8f2e7 100%);
+}
+.healo-public #home > div:first-of-type { min-height: 590px; }
+.healo-public #home h1 {
+    max-width: 13ch;
+    color: #20372e;
+    font-size: clamp(3.25rem, 4.1vw, 4.35rem);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+}
+.healo-public #home .hero-visual {
+    min-height: 470px;
+    align-items: center;
+    background-color: transparent;
+    background-image: var(--healo-hero-image), radial-gradient(ellipse 49% 45% at 51% 77%, #e2edda 98%, transparent 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: center bottom, center bottom;
+    background-size: 88% auto, 100% 100%;
+}
+.healo-public #home .hero-visual::before {
+    display: none;
+}
+.healo-public #home .hero-visual::after { top: 3%; color: #a26743; content: "HEALTH, AT YOUR PACE"; }
+.healo-public #home .hero-visual-card {
+    width: min(72%, 320px);
+    margin: 0 1% 2.5rem auto;
+    border-color: #e2e9dd;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 16px 42px rgb(32 55 46 / 13%);
+}
+.healo-public #home .hero-visual-card .visual-bar { height: 7px; border-radius: 99px; }
+.healo-public #home .hero-visual-card .visual-bar span { border-radius: inherit; background: #5c9671; }
+.healo-public #features { background: #fbfcf9; }
+.healo-public #features article { border-radius: 16px; background: #fff; }
+.healo-public #features article:hover { border-color: #bfd3c0; box-shadow: 0 12px 26px rgb(32 55 46 / 7%); }
+.healo-public #features article > span { border-radius: 13px; }
+.healo-public #about { background: #edf3eb; }
+.healo-public #help .rounded-\[2rem\] {
+    border-radius: 22px;
+    background: #285d49;
+}
+.healo-public footer { background: var(--healo-paper); }
+
+/* Sign in, registration, and account recovery */
+.healo-guest main { background: var(--healo-paper); }
+.healo-guest main > section:first-child { background: var(--healo-paper); }
+.healo-guest main > section:first-child > div { max-width: 430px; }
+.healo-guest main > section:first-child h1 { color: var(--healo-ink); }
+.healo-guest main > aside {
+    background: linear-gradient(155deg, #285d49, #1e4939);
+    padding: clamp(32px, 6vw, 76px);
+}
+.healo-guest main > aside p[class*="text-4xl"] { max-width: 12ch; color: #fff; }
+.healo-guest main > aside > div:last-child { border-radius: 16px; }
+.healo-guest input { min-height: 46px; border-color: #dce5dc; border-radius: 11px; }
+.healo-guest input[type="checkbox"] { min-height: 1rem; border-radius: 5px; }
+.healo-guest button[type="submit"] { min-height: 46px; border-radius: 999px; background: var(--healo-green); }
+.healo-guest a { text-underline-offset: 3px; }
+
+@media (max-width: 640px) {
+    .healo-app main { padding-top: 22px; }
+    .healo-app main h1 { font-size: 1.15rem; }
+    .healo-public #home > div:first-of-type { min-height: 0; gap: 1rem; }
+    .healo-public #home h1 { max-width: 14ch; font-size: clamp(2.75rem, 10vw, 3.8rem); line-height: 1.03; }
+    .healo-public #home .hero-visual { min-height: 350px; background-size: 100% auto, 100% 100%; background-position: center bottom, center bottom; }
+    .healo-public #home .hero-visual-card { width: min(79%, 310px); margin: 0 0 1.5rem auto; padding: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

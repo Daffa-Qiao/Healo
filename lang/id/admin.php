@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'dashboard' => 'Dashboard Admin', 'menus' => 'Menu Sehat', 'users' => 'Akun Pengguna',
+    'catalog_management' => 'Pengelolaan katalog', 'account_management' => 'Pengelolaan akun',
+    'menu_privacy_note' => 'Menu nonaktif tidak akan tampil pada katalog pengguna.',
+    'user_privacy_note' => 'Halaman ini hanya menampilkan identitas akun. Catatan kesehatan pribadi tidak tersedia di sini.',
+    'add_menu' => 'Tambah menu', 'edit_menu' => 'Ubah menu', 'add_user' => 'Tambah akun', 'edit_user' => 'Ubah akun',
+    'name' => 'Nama', 'slug' => 'Segmen URL (slug)', 'category' => 'Kategori', 'meal_type' => 'Jenis makan',
+    'diet_preference' => 'Preferensi pola makan', 'calories' => 'Kalori (kcal)', 'protein' => 'Protein (gram)',
+    'carbohydrates' => 'Karbohidrat (gram)', 'fat' => 'Lemak (gram)', 'ingredients' => 'Bahan',
+    'ingredients_hint' => 'Masukkan satu bahan per baris', 'preparation' => 'Cara pembuatan', 'source' => 'Sumber',
+    'attribution' => 'Atribusi', 'active' => 'Aktif', 'inactive' => 'Nonaktif', 'status' => 'Status',
+    'activate' => 'Aktifkan', 'deactivate' => 'Nonaktifkan', 'email' => 'Email', 'password' => 'Password',
+    'password_confirmation' => 'Konfirmasi password', 'password_hint' => 'Gunakan minimal 8 karakter.',
+    'password_optional' => 'Kosongkan jika tidak ingin mengganti password.', 'created_at' => 'Tanggal dibuat',
+    'actions' => 'Aksi', 'edit' => 'Ubah', 'delete' => 'Hapus', 'save_changes' => 'Simpan perubahan', 'cancel' => 'Batal',
+    'no_menus' => 'Belum ada menu sehat.', 'no_users' => 'Belum ada akun pengguna.',
+    'confirm_delete_menu' => 'Hapus menu sehat ini?', 'confirm_delete_user' => 'Hapus akun :name?',
+    'menu_created' => 'Menu berhasil ditambahkan.', 'menu_updated' => 'Menu berhasil diperbarui.',
+    'menu_activated' => 'Menu berhasil diaktifkan.', 'menu_deactivated' => 'Menu berhasil dinonaktifkan.',
+    'menu_deleted' => 'Menu berhasil dihapus.', 'user_created' => 'Akun berhasil ditambahkan.',
+    'user_updated' => 'Akun berhasil diperbarui.', 'user_deleted' => 'Akun berhasil dihapus.',
+    'meal_breakfast' => 'Sarapan', 'meal_lunch' => 'Makan siang', 'meal_dinner' => 'Makan malam', 'meal_snack' => 'Camilan',
+    'diet_balanced' => 'Seimbang', 'diet_vegetarian' => 'Vegetarian', 'diet_vegan' => 'Vegan', 'diet_high_protein' => 'Tinggi protein',
+];

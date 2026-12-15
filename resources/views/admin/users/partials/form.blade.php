@@ -1,0 +1,7 @@
+<div class="space-y-5">
+    <div><x-input-label for="name" :value="__('admin.name')"/><x-text-input id="name" name="name" class="mt-1 w-full" required maxlength="255" :value="old('name', $user->name ?? '')"/><x-input-error :messages="$errors->get('name')" class="mt-2"/></div>
+    <div><x-input-label for="email" :value="__('admin.email')"/><x-text-input id="email" name="email" type="email" class="mt-1 w-full" required maxlength="255" :value="old('email', $user->email ?? '')"/><x-input-error :messages="$errors->get('email')" class="mt-2"/></div>
+    <div><x-input-label for="password" :value="__('admin.password')"/><x-text-input id="password" name="password" type="password" class="mt-1 w-full" autocomplete="new-password" @if(!isset($user)) required @endif/><p class="mt-1 text-xs text-slate-500">{{ isset($user) ? __('admin.password_optional') : __('admin.password_hint') }}</p><x-input-error :messages="$errors->get('password')" class="mt-2"/></div>
+    <div><x-input-label for="password_confirmation" :value="__('admin.password_confirmation')"/><x-text-input id="password_confirmation" name="password_confirmation" type="password" class="mt-1 w-full" autocomplete="new-password" @if(!isset($user)) required @endif/></div>
+</div>
+<div class="flex flex-wrap gap-3"><button class="healo-button-primary"><i data-lucide="save" class="size-4"></i>{{ isset($user) ? __('admin.save_changes') : __('admin.add_user') }}</button><a href="{{ route('admin.users.index') }}" class="healo-button-secondary">{{ __('admin.cancel') }}</a></div>

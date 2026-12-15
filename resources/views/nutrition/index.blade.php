@@ -11,11 +11,11 @@
     <div class="mx-auto max-w-7xl space-y-6">
         @if(session('status'))<div role="status" class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">{{ __('nutrition.'.session('status')) }}</div>@endif
 
-        <section class="relative overflow-hidden rounded-[2rem] bg-slate-950 p-6 text-white shadow-soft sm:p-8">
+        <section class="healo-dashboard-banner relative overflow-hidden rounded-[2rem] bg-slate-950 p-6 text-white shadow-soft sm:p-8">
             <div class="absolute -right-20 -top-24 size-64 rounded-full bg-emerald-400/20 blur-3xl"></div>
             <div class="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div><p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">{{ __('nutrition.today') }}</p><h2 class="mt-3 text-3xl font-black tracking-tight">{{ number_format($consumed) }} / {{ number_format($target) }} {{ __('nutrition.kcal') }}</h2><p class="mt-3 max-w-xl text-sm leading-6 text-slate-300">{{ __('nutrition.dashboard_copy') }}</p></div>
-                <div class="flex flex-wrap gap-3"><a href="{{ route('meals.create') }}" class="healo-button-primary bg-emerald-400 text-emerald-950 hover:bg-emerald-300"><i data-lucide="plus" class="size-4"></i>{{ __('nutrition.add_meal') }}</a><a href="{{ route('food-analysis.create') }}" class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold hover:bg-white/15"><i data-lucide="scan-line" class="size-4"></i>{{ __('nutrition.scan_food') }}</a></div>
+                <div class="flex flex-wrap gap-3"><a href="{{ route('meals.create') }}" class="healo-button-primary bg-emerald-400 text-white hover:bg-emerald-300"><i data-lucide="plus" class="size-4"></i>{{ __('nutrition.add_meal') }}</a><a href="{{ route('food-analysis.create') }}" class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15"><i data-lucide="scan-line" class="size-4"></i>{{ __('nutrition.scan_food') }}</a></div>
             </div>
             <div class="relative mt-7 h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-emerald-400 transition-all" style="width: {{ $progress }}%"></div></div>
         </section>
@@ -27,7 +27,7 @@
                 ['icon' => $remaining < 0 ? 'alert-triangle' : 'activity', 'label' => $remaining < 0 ? __('nutrition.target_exceeded') : __('nutrition.remaining'), 'value' => number_format(abs($remaining)), 'note' => __('nutrition.kcal')],
                 ['icon' => 'utensils', 'label' => __('nutrition.meals_today'), 'value' => $today->meals_logged, 'note' => __('nutrition.meals_logged')],
             ] as $metric)
-                <div class="healo-card p-5"><span class="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-700"><i data-lucide="{{ $metric['icon'] }}" class="size-5"></i></span><p class="mt-4 text-sm font-medium text-slate-500">{{ $metric['label'] }}</p><p class="mt-1 text-3xl font-black text-slate-950">{{ $metric['value'] }}</p><p class="mt-1 text-xs text-slate-500">{{ $metric['note'] }}</p></div>
+                <div class="healo-card p-5"><span class="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-emerald-700"><i data-lucide="{{ $metric['icon'] }}" class="size-5"></i></span><p class="mt-4 text-sm font-medium text-slate-500">{{ $metric['label'] }}</p><p class="mt-1 text-3xl font-black text-slate-950">{{ $metric['value'] }}</p><p class="mt-1 text-xs text-slate-500">{{ $metric['note'] }}</p>@if($metric['label'] === __('nutrition.daily_target') && $profile?->target_source)<p class="mt-1 text-xs font-medium text-slate-600">{{ __('nutrition.target_source_'.$profile->target_source) }}</p>@endif</div>
             @endforeach
         </section>
 

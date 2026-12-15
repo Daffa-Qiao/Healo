@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'dashboard' => 'Admin Dashboard', 'menus' => 'Healthy Menus', 'users' => 'User Accounts',
+    'catalog_management' => 'Catalogue management', 'account_management' => 'Account management',
+    'menu_privacy_note' => 'Inactive menus are hidden from the user catalogue.',
+    'user_privacy_note' => 'This page shows account identity only. Private health records are not available here.',
+    'add_menu' => 'Add menu', 'edit_menu' => 'Edit menu', 'add_user' => 'Add account', 'edit_user' => 'Edit account',
+    'name' => 'Name', 'slug' => 'URL segment (slug)', 'category' => 'Category', 'meal_type' => 'Meal type',
+    'diet_preference' => 'Diet preference', 'calories' => 'Calories (kcal)', 'protein' => 'Protein (grams)',
+    'carbohydrates' => 'Carbohydrates (grams)', 'fat' => 'Fat (grams)', 'ingredients' => 'Ingredients',
+    'ingredients_hint' => 'Enter one ingredient per line', 'preparation' => 'Preparation', 'source' => 'Source',
+    'attribution' => 'Attribution', 'active' => 'Active', 'inactive' => 'Inactive', 'status' => 'Status',
+    'activate' => 'Activate', 'deactivate' => 'Deactivate', 'email' => 'Email', 'password' => 'Password',
+    'password_confirmation' => 'Confirm password', 'password_hint' => 'Use at least 8 characters.',
+    'password_optional' => 'Leave blank to keep the current password.', 'created_at' => 'Created',
+    'actions' => 'Actions', 'edit' => 'Edit', 'delete' => 'Delete', 'save_changes' => 'Save changes', 'cancel' => 'Cancel',
+    'no_menus' => 'There are no healthy menus yet.', 'no_users' => 'There are no user accounts yet.',
+    'confirm_delete_menu' => 'Delete this healthy menu?', 'confirm_delete_user' => 'Delete the account for :name?',
+    'menu_created' => 'Menu added.', 'menu_updated' => 'Menu updated.', 'menu_activated' => 'Menu activated.',
+    'menu_deactivated' => 'Menu deactivated.', 'menu_deleted' => 'Menu deleted.', 'user_created' => 'Account added.',
+    'user_updated' => 'Account updated.', 'user_deleted' => 'Account deleted.',
+    'meal_breakfast' => 'Breakfast', 'meal_lunch' => 'Lunch', 'meal_dinner' => 'Dinner', 'meal_snack' => 'Snack',
+    'diet_balanced' => 'Balanced', 'diet_vegetarian' => 'Vegetarian', 'diet_vegan' => 'Vegan', 'diet_high_protein' => 'High protein',
+];

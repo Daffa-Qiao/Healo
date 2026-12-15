@@ -7,7 +7,7 @@
     <a href="{{ route('health-journals.create') }}" class="healo-button-primary shrink-0"><i data-lucide="plus" class="size-4"></i>{{ __('healo.add_journal') }}</a>
 </div>
 
-<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-teal-800 to-indigo-600 p-5 text-white shadow-soft sm:p-7" aria-labelledby="health-insight-heading">
+<section class="healo-insight-panel relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-teal-800 to-indigo-600 p-5 text-white shadow-soft sm:p-7" aria-labelledby="health-insight-heading">
     <div class="absolute -right-20 -top-20 size-64 rounded-full bg-white/10 blur-3xl"></div>
     <div class="absolute -bottom-28 left-1/3 size-56 rounded-full bg-cyan-300/10 blur-3xl"></div>
     <div class="relative">

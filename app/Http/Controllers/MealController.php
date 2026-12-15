@@ -35,7 +35,10 @@ class MealController extends Controller
 
     public function store(MealRequest $request, MealService $service, AuditLogService $audit): RedirectResponse
     {
-        $meal = $service->create($request->user(), $request->validated());
+        $data = $request->validated();
+        $items = $data['items'] ?? [];
+        unset($data['items']);
+        $meal = $service->createWithItems($request->user(), $data, $items);
         $audit->record($request->user(), 'meal.created', $meal, request: $request);
 
         return redirect()->route('meals.show', $meal)->with('status', 'meal-created');

@@ -14,5 +14,6 @@
             @endforeach
         </div>
         <div class="healo-card p-6"><div class="flex items-start gap-4"><span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-sky-50 text-sky-700"><i data-lucide="lock-keyhole" class="size-5"></i></span><div><h3 class="font-bold text-slate-900">{{ __('healo.health_data_boundary') }}</h3><p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{{ __('healo.admin_boundary_copy') }}</p></div></div></div>
+        <div class="grid gap-4 sm:grid-cols-2"><a href="{{ route('admin.menus.index') }}" class="healo-card flex items-center justify-between p-5 transition hover:shadow-soft"><span><span class="block font-bold text-slate-900">{{ __('admin.menus') }}</span><span class="mt-1 block text-sm text-slate-500">{{ __('admin.menu_privacy_note') }}</span></span><i data-lucide="arrow-right" class="size-5 text-emerald-700"></i></a><a href="{{ route('admin.users.index') }}" class="healo-card flex items-center justify-between p-5 transition hover:shadow-soft"><span><span class="block font-bold text-slate-900">{{ __('admin.users') }}</span><span class="mt-1 block text-sm text-slate-500">{{ __('admin.user_privacy_note') }}</span></span><i data-lucide="arrow-right" class="size-5 text-emerald-700"></i></a></div>
     </div>
 </x-app-layout>

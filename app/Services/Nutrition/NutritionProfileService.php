@@ -21,19 +21,30 @@ class NutritionProfileService
         $profile = $user->nutritionProfile()->firstOrNew();
         $profile->fill(Arr::only($data, ['activity_level', 'goal', 'diet_preference', 'food_preferences']));
 
-        if (($data['recalculate'] ?? false) || (! $profile->exists && ! isset($data['daily_calorie_target']))) {
+        $shouldCalculate = ($data['recalculate'] ?? false)
+            || (! isset($data['daily_calorie_target']) && (! $profile->exists || ! $profile->daily_calorie_target));
+        if ($shouldCalculate) {
             $healthProfile = $user->healthProfile()->first();
-            if (! $healthProfile) {
-                throw new \DomainException('Complete your Health Profile before calculating a calorie target.');
+            $healthComplete = $healthProfile
+                && $healthProfile->birth_date
+                && $healthProfile->gender
+                && $healthProfile->height_cm
+                && $healthProfile->weight_kg;
+
+            if (! $healthComplete) {
+                if ($data['recalculate'] ?? false) {
+                    throw new \DomainException('Complete birth date, gender, height, and weight in your Health Profile before calculating a calorie target.');
+                }
+            } else {
+                $result = $this->calculator->calculate(
+                    $healthProfile,
+                    ActivityLevel::from($data['activity_level']),
+                    NutritionGoal::from($data['goal']),
+                );
+                $profile->daily_calorie_target = $result->dailyCalories;
+                $profile->target_source = 'calculated';
+                $profile->calculated_at = now();
             }
-            $result = $this->calculator->calculate(
-                $healthProfile,
-                ActivityLevel::from($data['activity_level']),
-                NutritionGoal::from($data['goal']),
-            );
-            $profile->daily_calorie_target = $result->dailyCalories;
-            $profile->target_source = 'calculated';
-            $profile->calculated_at = now();
         } elseif (isset($data['daily_calorie_target'])) {
             $profile->daily_calorie_target = $data['daily_calorie_target'];
             $profile->target_source = 'manual';

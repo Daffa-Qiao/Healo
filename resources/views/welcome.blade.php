@@ -84,7 +84,7 @@
                         </div>
                     </div>
 
-                    <div class="hero-visual flex min-h-[390px] items-center justify-center self-end lg:min-h-[500px]" aria-label="{{ app()->getLocale() === 'id' ? 'Pratinjau jurnal kesehatan HEALO' : 'HEALO health journal preview' }}">
+                    <div class="hero-visual flex min-h-[390px] items-center justify-center self-end lg:min-h-[500px]" style="--healo-hero-image: url('{{ asset('images/healo-hero-wellness.png') }}')" aria-label="{{ app()->getLocale() === 'id' ? 'Pratinjau jurnal kesehatan HEALO' : 'HEALO health journal preview' }}">
                         <div class="hero-visual-card">
                             <div class="flex items-start justify-between gap-4">
                                 <div><p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#a54e34]">HEALO / {{ app()->getLocale() === 'id' ? 'CATATAN' : 'JOURNAL' }}</p><p class="mt-3 font-serif text-2xl text-[#202d25]">{{ app()->getLocale() === 'id' ? 'Minggu yang lebih teratur' : 'A steadier week' }}</p></div>

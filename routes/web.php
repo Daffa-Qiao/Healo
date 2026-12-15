@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\HealthyMenuController as AdminHealthyMenuController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\BmiController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FoodAnalysisController;
@@ -66,6 +68,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'role:admin'])->group(function () {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::resource('menus', AdminHealthyMenuController::class)->except('show');
+    Route::patch('/menus/{menu}/status', [AdminHealthyMenuController::class, 'toggleStatus'])->name('menus.status');
+    Route::resource('users', AdminUserController::class)->except('show');
 });
 
 require __DIR__.'/auth.php';
